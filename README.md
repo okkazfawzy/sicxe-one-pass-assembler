@@ -9,6 +9,9 @@ optional desktop workbench, and `main.py` provides the command line entry
 point. The earlier `model/`, `controller/`, and `view/` folders are a retained
 legacy implementation and are not used by the current entry point.
 
+See [`SYSTEM_DESIGN.md`](SYSTEM_DESIGN.md) for the architecture, assembly and
+GUI data flows, Mermaid diagrams, and security boundaries.
+
 ---
 
 ## Quick start
