@@ -1,0 +1,69 @@
+. TEST_REARRANGE: many variables defined late (lots to move), some blocked,
+. and one example of each error. Lines marked ERR@ENCODER are only caught
+. later, when the encoder exists. All the others are caught by the address pass.
+TESTR   START   1000
+
+. ---- section 1: code that uses variables defined further down ----
+FIRST   STL     RETADR
+        LDA     COUNT
+        ADD     STEP
+        STA     TOTAL
+        LDCH    MSG,X
+        LDA     #LIMIT
+        LDA     @PTR
+        LDA     =C'OK'
+        COMP    =X'0A'
+        +LDA    BIGBUF
+        &LDA    COUNT
+        J       LOOP
+
+. ---- section 2: errors found by the address pass ----
+LOOP    FOO     TOTAL
+FIRST   RSUB
+        +CLEAR  A
+        &ADDR   A,X
+        +ADDK   X,1
+        BYTE    X'ABC'
+BADHEX  BYTE    X'GZ'
+BADRSW  RESW    ABC
+BADRSB  RESB    -4
+NOOPER  BYTE
+
+. ---- section 3: errors found only by the encoder (ERR@ENCODER) ----
+        ADDK    X,300
+        SUBK    Q,5
+        &LDA    COUNT,X
+        &LDA    FARCODE
+        &LDA    #COUNT
+        &LDA    @COUNT
+        LDA     NOWHERE
+        LDA     BIGBUF
+
+. ---- section 4: a variable that must stay (far from its user) ----
+        RESB    2100
+NEAR    WORD    5
+        LDA     NEAR
+
+. ---- section 5: a second variable that must stay; V1 has no users, so it moves ----
+        RESB    2030
+W1      WORD    1
+        LDA     W1
+V1      RESB    20
+
+. ---- section 6: data definitions (all of these want to move) ----
+RETADR  RESW    1
+COUNT   WORD    10
+STEP    WORD    -3
+TOTAL   RESW    1
+MSG     BYTE    C'HELLO'
+LIMIT   WORD    255
+MASK    BYTE    X'0F'
+PTR     WORD    COUNT
+        WORD    7
+        RESB    2
+BIGBUF  RESB    70000
+LASTVAR WORD    99
+        RESB    66000
+FARCODE RSUB
+        LTORG
+        END     FIRST

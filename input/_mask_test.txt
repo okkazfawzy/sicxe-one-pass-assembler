@@ -1,0 +1,8 @@
+TEST    START   1000
+        LDA     FWD
+        +LDA    FWD
+        &LDA    FWD
+        WORD    FWD
+        RSUB
+FWD     RSUB
+        END     TEST

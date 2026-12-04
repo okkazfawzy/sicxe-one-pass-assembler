@@ -1,0 +1,67 @@
+COPY    START   1000
+
+. MAIN PROGRAM
+FIRST   STL     RETADR
+        LDA     #5
+        STA     LENGTH
+        CLEAR   X
+        ADDK    X,5
+        SUBK    X,2
+        FIX
+
+CLOOP   +JSUB   RDREC
+        LDA     LENGTH
+        COMP    ZERO
+        JEQ     ENDFIL
+        +JSUB   WRREC
+        J       CLOOP
+
+. DATA DEFINITIONS
+EOF     BYTE    C'EOF'
+THREE   WORD    3
+ZERO    WORD    0
+RETADR  RESW    1
+LENGTH  RESW    1
+PTR     WORD    BUFFER
+HEXVAL  BYTE    X'F1'
+
+. END OF FILE PROCESSING
+ENDFIL  LDA     =C'EOF'
+        STA     BUFFER
+        LDA     THREE
+        STA     LENGTH
+        &LDA    LENGTH
+        +JSUB   WRREC
+        LDL     RETADR
+        J       FINISH
+
+        LTORG
+
+. READ RECORD SUBROUTINE
+RDREC   CLEAR   A
+        LDX     #0
+        LDCH    BUFFER,X
+        ADDR    A,X
+        LDA     @PTR
+        LDA     =X'05'
+        COMP    =X'05'
+        RSUB
+
+. WRITE RECORD SUBROUTINE
+WRREC   CLEAR   X
+        LDA     =C'EOF'
+        +LDA    =X'05'
+        &LDA    BUFFER
+        STCH    BUFFER,X
+        RSUB
+
+. ADDITIONAL DATA
+BUFFER  RESB    64
+RESULT  RESW    1
+
+. FINAL INSTRUCTIONS
+FINISH  LDA     #0
+        STA     RESULT
+        RSUB
+
+        END     FIRST

@@ -1,0 +1,77 @@
+.
+. ==========================================================================
+.  TESTFW.txt  -  sample input for the one-pass SIC/XE assembler
+. ==========================================================================
+.  This program exercises every feature required by the assignment:
+.    formats 1, 2, 3, 4 (+), 5 (ADDK/SUBK) and 6 (&)
+.    START, END, LTORG, RESW, RESB, WORD and BYTE
+.    literals, two literal pools, and both backward and forward references
+.    a label-valued WORD and indexed / immediate / indirect addressing
+. ==========================================================================
+.
+TESTFW  START   1000
+.
+. ---- main copy loop ------------------------------------------------------
+FIRST   STL     RETADR
+        LDA     #5
+        STA     LENGTH
+        CLEAR   X
+        ADDK    X,5
+        SUBK    X,2
+        FIX
+CLOOP   +JSUB   RDREC
+        LDA     LENGTH
+        COMP    ZERO
+        JEQ     ENDFIL
+        +JSUB   WRREC
+        J       CLOOP
+.
+. ---- end of file ---------------------------------------------------------
+ENDFIL  LDA     =C'EOF'
+        STA     BUFFER
+        LDA     THREE
+        STA     LENGTH
+        &LDA    LENGTH
+        +JSUB   WRREC
+        LDL     RETADR
+        J       FINISH
+        LTORG
+.
+. ---- read record ---------------------------------------------------------
+RDREC   CLEAR   A
+        LDX     #0
+        LDCH    BUFFER,X
+        ADDR    A,X
+        LDA     @PTR
+        LDA     =X'05'
+        COMP    =X'05'
+        RSUB
+.
+. ---- write record --------------------------------------------------------
+WRREC   CLEAR   X
+        LDA     =C'EOF'
+        +LDA    =X'05'
+        &LDA    BUFFER
+        STCH    BUFFER,X
+        NORM
+        RSUB
+.
+. ---- finish --------------------------------------------------------------
+FINISH  LDA     #0
+        STA     RESULT
+        FLOAT
+        RSUB
+.
+. ---- data ----------------------------------------------------------------
+EOF     BYTE    C'EOF'
+THREE   WORD    3
+ZERO    WORD    0
+RETADR  RESW    1
+LENGTH  RESW    1
+PTR     WORD    BUFFER
+HEXVAL  BYTE    X'F1'
+BUFFER  RESB    64
+RESULT  RESW    1
+LIMIT   WORD    255
+        LTORG
+        END     FIRST
