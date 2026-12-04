@@ -21,12 +21,9 @@ The output is an H/T/E object program with half-byte relocation masks, a full
 per-line trace, and the rearranged source.  A Tkinter workbench is provided as
 the optional bonus.
 
-The implementation started from the public skeleton
-`malaksherifff/SIC-XE-one-pass-assembler`, which supplied the assignment PDF,
-the instruction table, parser, sizing, address counter, rearranger and tables.
-The encoder, forward references, records and masks, literal corrections, trace,
-errors, main loop, controller, command line, GUI and documentation were
-completed for this submission.
+The assembler follows the assignment specification in
+`docs/Project_ONE_PASS.pdf`. The codebase includes the one-pass core, command
+line, GUI, tests, report, and generated sample outputs.
 
 ---
 

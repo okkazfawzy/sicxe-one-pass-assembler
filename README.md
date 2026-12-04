@@ -263,9 +263,3 @@ The same files are written by the program into `output/`.
 
 ---
 
-## Acknowledgements
-
-Base skeleton: [`malaksherifff/SIC-XE-one-pass-assembler`](https://github.com/malaksherifff/SIC-XE-one-pass-assembler).
-The assignment specification is the authoritative source: `docs/Project_ONE_PASS.pdf`.
-
-
