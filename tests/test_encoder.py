@@ -3,7 +3,7 @@
 import unittest
 
 from sicxe.encoder import encode_byte, encode_line, encode_word
-from sicxe.machine import MASK_FORMAT4, MASK_FORMAT6, MASK_WORD
+from sicxe.machine import MASK_FORMAT4, MASK_FORMAT6, MASK_WORD, opcode_of
 from sicxe.syntax import parse_line
 from sicxe.tables import LiteralTable, SymbolTable
 
@@ -28,6 +28,30 @@ def enc(text, address=0x1000, symbols=None, literals=None):
         symbols or SymbolTable(),
         literals or LiteralTable(),
     )
+
+
+class TestOpcodeTable(unittest.TestCase):
+    def test_removed_control_instructions_are_rejected(self):
+        for mnemonic in ("SIO", "HIO", "TIO"):
+            self.assertIsNone(opcode_of(mnemonic), mnemonic)
+            self.assertIn("unknown instruction", enc(f"        {mnemonic}").error)
+
+    def test_standard_instructions_are_present(self):
+        expected = {
+            "FIX": 0xC4,
+            "FLOAT": 0xC0,
+            "NORM": 0xC8,
+            "SHIFTL": 0xA4,
+            "SHIFTR": 0xA8,
+            "RSUB": 0x4C,
+            "SSK": 0xEC,
+            "ADDK": 0xF8,
+            "SUBK": 0xF9,
+        }
+        for mnemonic, value in expected.items():
+            info = opcode_of(mnemonic)
+            self.assertIsNotNone(info, mnemonic)
+            self.assertEqual(info.value, value, mnemonic)
 
 
 class TestFormat1(unittest.TestCase):
@@ -57,6 +81,25 @@ class TestFormat2(unittest.TestCase):
 
     def test_svc_out_of_range(self):
         self.assertIn("0 to 15", enc("        SVC     16").error)
+
+    def test_shift_left(self):
+        self.assertEqual(enc("        SHIFTL  A,1").data, bytes.fromhex("A400"))
+        self.assertEqual(enc("        SHIFTL  X,4").data, bytes.fromhex("A413"))
+
+    def test_shift_right(self):
+        self.assertEqual(enc("        SHIFTR  L,16").data, bytes.fromhex("A82F"))
+
+    def test_shift_count_range(self):
+        for text in ("        SHIFTL  A,0", "        SHIFTR  X,17"):
+            result = enc(text)
+            self.assertEqual(result.data, b"", text)
+            self.assertIn("1 to 16", result.error, text)
+
+    def test_shift_count_must_be_decimal(self):
+        self.assertIn("1 to 16", enc("        SHIFTL  A,X").error)
+
+    def test_shift_bad_register(self):
+        self.assertIn("bad register", enc("        SHIFTL  Q,1").error)
 
     def test_missing_register(self):
         self.assertIn("two registers", enc("        ADDR    A").error)
@@ -107,12 +150,23 @@ class TestFormat3(unittest.TestCase):
         self.assertEqual(result.mask, 0)
 
     def test_rsub(self):
-        self.assertEqual(enc("        RSUB").data, bytes.fromhex("4C0000"))
+        self.assertEqual(enc("        RSUB").data, bytes.fromhex("4F0000"))
+
+    def test_ssk(self):
+        result = enc("        SSK     BUF", symbols=symtab(BUF=0x1006))
+        self.assertIsNone(result.error)
+        self.assertEqual(result.data, bytes.fromhex("EF2003"))
+
+    def test_ssk_forward_reference_is_a_dummy(self):
+        result = enc("        SSK     LATER")
+        self.assertTrue(result.deferred)
+        self.assertEqual(result.data, bytes.fromhex("EF2000"))
+        self.assertEqual(result.mask, 0)
 
     def test_rsub_rejects_operand(self):
         result = enc("        RSUB    BUF")
         self.assertIsNone(result.error)
-        self.assertEqual(result.data, bytes.fromhex("4C0000"))
+        self.assertEqual(result.data, bytes.fromhex("4F0000"))
 
     def test_missing_operand(self):
         self.assertIn("missing operand", enc("        LDA").error)

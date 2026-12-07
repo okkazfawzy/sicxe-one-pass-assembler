@@ -6,8 +6,8 @@ pure Python with a Tkinter GUI as the optional bonus.
 
 The assembler core lives in `sicxe/`; `app/` handles files, `ui/` provides the
 optional desktop workbench, and `main.py` provides the command line entry
-point. The earlier `model/`, `controller/`, and `view/` folders are a retained
-legacy implementation and are not used by the current entry point.
+point. All three layers are part of a clean-room implementation; no legacy or
+third-party assembler code remains in the project.
 
 See [`SYSTEM_DESIGN.md`](SYSTEM_DESIGN.md) for the architecture, assembly and
 GUI data flows, Mermaid diagrams, and security boundaries.
@@ -28,9 +28,9 @@ and returns exit code `0` when assembly is clean:
 
 ```text
 program      : TESTFW
-start        : 001000
-length       : 0000CF bytes
-entry point  : 001056
+start        : 000000
+length       : 000028 bytes
+entry point  : 000008
 status       : OK
 
 wrote output\TESTFW_student_obj.txt
@@ -94,12 +94,16 @@ source.
 
 | Format | Size | Written as | Notes |
 | --- | --- | --- | --- |
-| 1 | 1 byte | `FIX`, `FLOAT`, `NORM`, `RSUB` | full 8-bit opcode |
-| 2 | 2 bytes | `CLEAR X`, `ADDR A,S`, `SVC 3` | opcode, `r1`, `r2` |
-| 3 | 3 bytes | `LDA BUF` | PC-relative only, displacement −2048…2047 |
+| 1 | 1 byte | `FIX`, `FLOAT`, `NORM` | full 8-bit opcode |
+| 2 | 2 bytes | `CLEAR X`, `ADDR A,S`, `SHIFTL A,4` | opcode, `r1`, `r2` |
+| 3 | 3 bytes | `LDA BUF`, `SSK BUF`, `RSUB` | PC-relative; `RSUB` uses implicit n = i = 1 |
 | 4 | 4 bytes | `+LDA BUF` | 20-bit direct address |
 | 5 | 3 bytes | `ADDK X,5`, `SUBK X,2` | registers A, X, L, B, S, T; constant 0…255 |
 | 6 | 3 bytes | `&LDA BUF` | 16-bit direct address; no `,X`, `#` or `@` |
+
+`RSUB` is a Format 3 instruction in the standard SIC/XE table. It takes no
+operand and is encoded as `4F 00 00`: the `4C` opcode with implicit n = i = 1,
+as required by the rule that every Format 3 instruction has n or i set.
 
 Addressing modes for formats 3, 4 and 6:
 
@@ -123,7 +127,9 @@ Addressing modes for formats 3, 4 and 6:
 
 As required, `BASE`, `NOBASE`, `EQU`, `ORG`, `USE`, `CSECT`, operand expressions
 and SIC compatibility mode are **not** supported.  `SIO`, `HIO` and `TIO` are
-excluded; `ADDK` (`F8`) and `SUBK` (`F9`) are included.
+excluded; `ADDK` (`F8`) and `SUBK` (`F9`) are included.  The rest of the
+standard SIC/XE set is present, including `SHIFTL`/`SHIFTR` (Format 2) and
+`SSK` (Format 3).
 
 ### Literals
 
@@ -149,8 +155,12 @@ A T record holds at most **30 bytes**.  It is closed:
 - when the next item is not contiguous or would make the record longer than 30
   bytes;
 - immediately after any item whose relocation bit is 1;
-- immediately after an item written with dummy zeros for a forward reference,
-  so the record is closed before the correction records.
+- before correction T records are written (when a forward-referenced symbol is
+  defined, or when a literal pool is placed), so corrections come in their own
+  records.
+
+A forward-reference dummy does **not** close the record by itself: several
+dummy bytes can share one record, exactly as in the lecturer's `TESTFW_obj.pdf`.
 
 ### Relocation mask (half-bytes, counted from the end of the record)
 
@@ -177,7 +187,6 @@ input/                   sample programs
 tests/                   unit tests
 docs/                    assignment PDF
 output/                  generated deliverables
-model/, controller/, view/ legacy implementation retained
 ```
 
 ---
@@ -188,14 +197,15 @@ model/, controller/, view/ legacy implementation retained
 
 - an editable source editor with line numbers and error-line highlighting;
 - **Assemble** (`F5` or `Ctrl+Enter`) runs the whole pipeline in memory;
-- tabs for **Rearranged**, **Object**, **Trace**, **SYMTAB**, **LITTAB** and
-  **Errors**;
-- double-click an error to jump to its source line;
-- **Open**, **Save source**, **Load sample** and **Save outputs** commands;
-- a status bar with program name, start, length, entry point and T-record count.
+- tabs for **Object**, **Rearranged**, **Trace**, **Symbols**, **Literals** and
+  **Problems**;
+- double-click a problem to jump to its source line;
+- **Open**, **Save**, **Sample** and **Export** commands;
+- summary cards for program, start, length, entry point, record count and
+  problem count, plus a status bar with the latest result.
 
 Keyboard shortcuts: `Ctrl+O` open, `Ctrl+S` save source, `Ctrl+Shift+S` save
-outputs, `F5` assemble.
+source as, `Ctrl+E` export outputs, `Ctrl+F` find, `F5` assemble.
 
 ---
 
@@ -225,23 +235,25 @@ Exit codes: `0` clean assembly, `1` source errors, `2` missing input file.
 python -m unittest discover -v
 ```
 
-The checked-in tests cover numeric data, syntax, operands, layout, encoding, tables, and literals. Run the command above to get the current result.
+The suite has **196 tests**. It covers numeric data, syntax,
+operands, layout and R1 safety, formats 1–6, H/T/E record cutting and masks,
+tables and pending references, end-to-end assembly of the official `TESTFW`
+program, and the application service. Run the command above to get the current
+result.
 
 ---
 
 ## Notes and assumptions
 
-1. **`input/TESTFW.txt` was not present** in the original repository, so this
-   project includes a comprehensive reconstruction that exercises every
-   required feature.  Replace it with the official file and run
-   `python main.py input/TESTFW.txt`; the same three deliverables are
-   regenerated.
+1. **Official input.** `input/TESTFW.txt` is the lecturer's official sample.
+   `TESTFW_obj.txt` (and `TESTFW_student_obj.txt`) matches the supplied
+   `TESTFW_obj.pdf` byte for byte, including the implicit `RSUB` encoding.
 2. The rearranged source is written from the parsed statements, so comment
    lines are not copied into it.  Instructions, directives and their original
    spelling are preserved.
-3. A T record is closed after a forward-reference dummy.  The PDF's R6 sentence
-   is ambiguous here; this choice follows R4's requirement that the record is
-   flushed before correction records and matches the class examples.
+3. A forward-reference dummy shares the open T record; the record is flushed
+   only when its correction records are about to be written.  This matches the
+   official expected object program.
 4. When `END` has no operand, the entry point is the first executable
    instruction.  `END <program-name>` is treated as the start address, and a
    numeric `END` operand is accepted as hexadecimal.
@@ -249,6 +261,10 @@ The checked-in tests cover numeric data, syntax, operands, layout, encoding, tab
    advances by the size it would have occupied, so later addresses stay right.
 6. The CLI default folder is `output/`.  Copies of the three required files are
    also kept in the project root for convenience.
+7. Following the lecturer's submission workflow, `TESTFW_rearranged.txt` can be
+   assembled on its own with
+   `python main.py TESTFW_rearranged.txt -n TESTFW`, which produces
+   `TESTFW_obj.txt` and `TESTFW_trace.txt` in addition to the `_student` names.
 
 ---
 
@@ -260,6 +276,7 @@ The checked-in tests cover numeric data, syntax, operands, layout, encoding, tab
 | `TESTFW_student_obj.txt` | object program (H/T/E) for `input/TESTFW.txt` |
 | `TESTFW_student_trace.txt` | R7 trace for the same program |
 | `TESTFW_student_rearranged.txt` | R1 rearranged source |
+| `TESTFW_obj.txt`, `TESTFW_trace.txt`, `TESTFW_rearranged.txt` | same files under the lecturer's submission names |
 | `REPORT.md` | submission report |
 
 The same files are written by the program into `output/`.

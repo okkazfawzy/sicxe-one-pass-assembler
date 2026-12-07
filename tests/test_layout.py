@@ -86,6 +86,16 @@ class TestComputeLayout(unittest.TestCase):
         self.assertEqual(layout.literals["=X'F1'"], 0x1009)
         self.assertEqual(layout.length, 0xA)
 
+    def test_indexed_literal_pool_size(self):
+        text = (
+            "LIT     START   1000\n"
+            "        LDA     =C'OK',X\n"
+            "        END     LIT\n"
+        )
+        layout = compute_layout(source(text))
+        self.assertEqual(layout.literals["=C'OK'"], 0x1003)
+        self.assertEqual(layout.length, 0x5)
+
     def test_errors(self):
         layout = compute_layout(source("        RSUB\n"))
         self.assertTrue(any("must be START" in message for _, message in layout.errors))
@@ -102,6 +112,7 @@ class TestMovable(unittest.TestCase):
             "A       RESB    4",
             "A       BYTE    C'X'",
             "A       WORD    12",
+            "A       WORD    -3",
         ):
             self.assertTrue(is_movable(source(text)[0]), text)
 
@@ -109,7 +120,6 @@ class TestMovable(unittest.TestCase):
         for text in (
             "        RESW    1",
             "A       WORD    B",
-            "A       WORD    -3",
             "A       RSUB",
             "A       LDA     B",
         ):
@@ -168,7 +178,42 @@ class TestRearrange(unittest.TestCase):
         result = rearrange(source(text))
         decision = next(item for item in result.decisions if item.label == "TABLE")
         self.assertFalse(decision.moved)
-        self.assertIn("never moved", decision.reason)
+        self.assertIn("label", decision.reason)
+
+    def test_word_with_negative_decimal_is_moved(self):
+        text = (
+            "SAMPLE  START   1000\n"
+            "FIRST   LDA     TOTAL\n"
+            "        RSUB\n"
+            "TOTAL   WORD    -3\n"
+            "        END     FIRST\n"
+        )
+        result = rearrange(source(text))
+        decision = next(item for item in result.decisions if item.label == "TOTAL")
+        self.assertTrue(decision.moved)
+
+    def test_non_decimal_word_explains_why_it_stays(self):
+        text = (
+            "SAMPLE  START   1000\n"
+            "TABLE   WORD    =X'01'\n"
+            "        END     SAMPLE\n"
+        )
+        result = rearrange(source(text))
+        decision = next(item for item in result.decisions if item.label == "TABLE")
+        self.assertFalse(decision.moved)
+        self.assertIn("decimal constant", decision.reason)
+
+    def test_numeric_format3_reference_blocks_move(self):
+        text = (
+            "SAMPLE  START   0\n"
+            "        LDA     0\n"
+            "BIG     RESB    3000\n"
+            "        END     SAMPLE\n"
+        )
+        result = rearrange(source(text))
+        decision = next(item for item in result.decisions if item.label == "BIG")
+        self.assertFalse(decision.moved)
+        self.assertIn("absolute address", decision.reason)
 
     def test_program_without_variables_keeps_order(self):
         text = (
@@ -180,9 +225,7 @@ class TestRearrange(unittest.TestCase):
         result = rearrange(source(text))
         self.assertEqual(result.decisions, [])
         self.assertEqual([line.number for line in result.lines], [1, 2, 3, 4])
-        self.assertEqual(
-            rearranged_text(result.lines), text.replace("      ", " " * 0) if False else rearranged_text(result.lines)
-        )
+        self.assertEqual(rearranged_text(result.lines), text)
 
     def test_rearranged_text_ends_with_newline(self):
         text = "SAMPLE  START   1000\n        RSUB\n        END     SAMPLE\n"

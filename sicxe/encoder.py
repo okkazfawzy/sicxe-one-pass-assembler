@@ -225,6 +225,17 @@ def _format2_line(line: SourceLine, opcode: int) -> Encoded:
         if r1 is None:
             return _fail(f"bad register {fields[0]}")
         r2 = 0
+    elif line.op in ("SHIFTL", "SHIFTR"):
+        if len(fields) != 2:
+            return _fail(f"{line.op} needs a register and a shift count")
+        r1 = REGISTERS.get(fields[0].strip().upper())
+        if r1 is None:
+            return _fail(f"bad register {fields[0].strip()}")
+        count = parse_decimal(fields[1].strip())
+        if count is None or not 1 <= count <= 16:
+            return _fail(f"{line.op} shift count must be 1 to 16")
+        # The low half-byte stores the count minus one, as in the SIC/XE ISA.
+        r2 = count - 1
     else:
         if len(fields) != 2:
             return _fail(f"{line.op} needs two registers")
@@ -326,7 +337,8 @@ def encode_line(
         if op == "RSUB":
             if line.arg is not None and line.remark is None:
                 return _fail("RSUB takes no operand")
-            return Encoded(bytes([info.value, 0x00, 0x00]))
+            # RSUB is a Format 3 instruction: n = i = 1 with no operand.
+            return Encoded(_format3(info.value, 1, 1, 0, 0, 0))
         return _format3_line(line, info.value, address, symbols, literals)
     if info.form == 4:
         return _format4_line(line, info.value, address, symbols, literals)

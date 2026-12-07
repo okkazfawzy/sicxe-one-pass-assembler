@@ -80,8 +80,8 @@ flowchart TB
     Encoder --> Machine
 ```
 
-`model/`, `controller/`, and `view/` are legacy folders retained in the
-checkout. The current entry point imports `app/`, `sicxe/`, and `ui/`.
+`main.py`, `app/`, `sicxe/`, and `ui/` are the complete implementation; the
+working tree contains no legacy or third-party assembler code.
 
 ## 4. Assembly and data flow
 
@@ -146,7 +146,9 @@ flowchart TD
 | Rearranged source | Source statements in R1 order | `output/<name>_rearranged.txt` |
 
 The CLI defaults to `TESTFW_student` as the base name for `input/TESTFW.txt`.
-The GUI keeps assembly results in memory until the user chooses Export.
+Passing `-n TESTFW` writes the lecturer's `TESTFW_obj.txt`,
+`TESTFW_trace.txt`, and `TESTFW_rearranged.txt` instead. The GUI keeps assembly
+results in memory until the user chooses Export.
 
 ## 5. GUI responsiveness and interaction flow
 

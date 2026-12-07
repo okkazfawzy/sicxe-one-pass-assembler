@@ -1,1941 +1,371 @@
-================================================================================
+========================================================================================
  ONE-PASS SIC/XE ASSEMBLER  -  TRACE FILE (R7)
-================================================================================
- Program name : TESTFW    Start address : 001000
- Entry point  : 001056    Program length: 0000CF bytes
+========================================================================================
+ Program name : TESTFW    Start address : 000000
+ Entry point  : 000008      Program length: 000028 bytes
  Result       : OK
 
-================================================================================
+========================================================================================
  SOURCE REARRANGEMENT REPORT (R1)
-================================================================================
-  [MOVED ] line   66  EOF        moved
-  [MOVED ] line   67  THREE      moved
-  [MOVED ] line   68  ZERO       moved
-  [MOVED ] line   69  RETADR     moved
-  [MOVED ] line   70  LENGTH     moved
-  [STAYED] line   71  PTR        WORD with a label (or non-decimal) operand is never moved
-  [MOVED ] line   72  HEXVAL     moved
-  [MOVED ] line   73  BUFFER     moved
-  [MOVED ] line   74  RESULT     moved
-  [MOVED ] line   75  LIMIT      moved
+========================================================================================
+  [MOVED ] line    2  MSG        moved
+  [MOVED ] line    3  RESULT     moved
+  [STAYED] line    4  PTR        WORD whose operand is a label is not moved (R1.2)
+  [STAYED] line   11  PTR2       WORD whose operand is a label is not moved (R1.2)
 
-================================================================================
+========================================================================================
  ASSEMBLY TRACE - ONE PASS OVER THE REARRANGED SOURCE (R7)
-================================================================================
+========================================================================================
 
---- Line 12    LOCCTR 001000  ------------------------------
-  TESTFW   START    1000
+--- Line 1     LOCCTR 000000  ------------------------------------
+  TESTFW   START    0
   Code      : (none)
   SYMTAB    :
     (empty)
   LITTAB    :
     (empty)
   RECORDS   :
-    HTESTFW001000000000
+    HTESTFW000000000000
 
---- Line 66    LOCCTR 001000  ------------------------------
-  EOF      BYTE     C'EOF'
-  Code      : 454F46
+--- Line 2     LOCCTR 000000  ------------------------------------
+  MSG      BYTE     C'OK'
+  Code      : 4F4B
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
   LITTAB    :
     (empty)
   RECORDS   :
-    HTESTFW001000000000
-    T00100003000454F46  (open)
+    HTESTFW000000000000
+    T000000020004F4B  (open)
 
---- Line 67    LOCCTR 001003  ------------------------------
-  THREE    WORD     3
-  Code      : 000003
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-  LITTAB    :
-    (empty)
-  RECORDS   :
-    HTESTFW001000000000
-    T00100006000454F46000003  (open)
-
---- Line 68    LOCCTR 001006  ------------------------------
-  ZERO     WORD     0
-  Code      : 000000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-  LITTAB    :
-    (empty)
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000  (open)
-
---- Line 69    LOCCTR 001009  ------------------------------
-  RETADR   RESW     1
-  Code      : (none)
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-  LITTAB    :
-    (empty)
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000  (open)
-
---- Line 70    LOCCTR 00100C  ------------------------------
-  LENGTH   RESW     1
-  Code      : (none)
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-  LITTAB    :
-    (empty)
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000  (open)
-
---- Line 72    LOCCTR 00100F  ------------------------------
-  HEXVAL   BYTE     X'F1'
-  Code      : F1
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-  LITTAB    :
-    (empty)
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1  (open)
-
---- Line 73    LOCCTR 001010  ------------------------------
-  BUFFER   RESB     64
-  Code      : (none)
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-  LITTAB    :
-    (empty)
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1  (open)
-
---- Line 74    LOCCTR 001050  ------------------------------
+--- Line 3     LOCCTR 000002  ------------------------------------
   RESULT   RESW     1
   Code      : (none)
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
   LITTAB    :
     (empty)
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1  (open)
+    HTESTFW000000000000
+    T000000020004F4B  (open)
 
---- Line 75    LOCCTR 001053  ------------------------------
-  LIMIT    WORD     255
-  Code      : 0000FF
+--- Line 4     LOCCTR 000005  ------------------------------------
+  PTR      WORD     RESULT
+  Code      : 000002
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
   LITTAB    :
     (empty)
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053030000000FF  (open)
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
 
---- Line 15    LOCCTR 001056  ------------------------------
-  FIRST    STL      RETADR
-  Code      : 172FB0
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-  LITTAB    :
-    (empty)
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053060000000FF172FB0  (open)
-
---- Line 16    LOCCTR 001059  ------------------------------
-           LDA      #5
+--- Line 5     LOCCTR 000008  ------------------------------------
+  FIRST    LDA      #5
   Code      : 010005
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
   LITTAB    :
     (empty)
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053090000000FF172FB0010005  (open)
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
+    T00000803000010005  (open)
 
---- Line 17    LOCCTR 00105C  ------------------------------
-           STA      LENGTH
-  Code      : 0F2FAD
+--- Line 6     LOCCTR 00000B  ------------------------------------
+           +STA     RESULT
+  Code      : 0F100002
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
   LITTAB    :
     (empty)
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T0010530C0000000FF172FB00100050F2FAD  (open)
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
+    T0000080701F0100050F100002
 
---- Line 18    LOCCTR 00105F  ------------------------------
-           CLEAR    X
-  Code      : B410
+--- Line 7     LOCCTR 00000F  ------------------------------------
+           &LDA     RESULT
+  Code      : 000002
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
   LITTAB    :
     (empty)
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T0010530E0000000FF172FB00100050F2FADB410  (open)
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
+    T0000080701F0100050F100002
+    T00000F0300F000002
 
---- Line 19    LOCCTR 001061  ------------------------------
-           ADDK     X,5
-  Code      : F81005
+--- Line 8     LOCCTR 000012  ------------------------------------
+           &STA     DONE
+  Code      : 0C0000
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
+    DONE         ------   UNDEFINED   000012 (line 8)
   LITTAB    :
     (empty)
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053110000000FF172FB00100050F2FADB410F81005  (open)
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
+    T0000080701F0100050F100002
+    T00000F0300F000002
+    T000012030000C0000  (open)
 
---- Line 20    LOCCTR 001064  ------------------------------
-           SUBK     X,2
-  Code      : F91002
+--- Line 9     LOCCTR 000015  ------------------------------------
+           ADD      =X'01'
+  Code      : 1B2000
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
+    DONE         ------   UNDEFINED   000012 (line 8)
   LITTAB    :
-    (empty)
+    TEXT             LEN  ADDR     STATUS    PENDING
+    =X'01'           1    ------   waiting   000015 (line 9)
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053140000000FF172FB00100050F2FADB410F81005F91002  (open)
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
+    T0000080701F0100050F100002
+    T00000F0300F000002
+    T000012060000C00001B2000  (open)
 
---- Line 21    LOCCTR 001067  ------------------------------
-           FIX
-  Code      : C4
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-  LITTAB    :
-    (empty)
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053150000000FF172FB00100050F2FADB410F81005F91002C4  (open)
-
---- Line 22    LOCCTR 001068  ------------------------------
-  CLOOP    +JSUB    RDREC
-  Code      : 4B100000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-  LITTAB    :
-    (empty)
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-
---- Line 23    LOCCTR 00106C  ------------------------------
-           LDA      LENGTH
-  Code      : 032F9D
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-  LITTAB    :
-    (empty)
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C03000032F9D  (open)
-
---- Line 24    LOCCTR 00106F  ------------------------------
-           COMP     ZERO
-  Code      : 2B2F94
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-  LITTAB    :
-    (empty)
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C06000032F9D2B2F94  (open)
-
---- Line 25    LOCCTR 001072  ------------------------------
-           JEQ      ENDFIL
+--- Line 10    LOCCTR 000018  ------------------------------------
+           JEQ      DONE
   Code      : 332000
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-    ENDFIL     ------  UNDEFINED  001072
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
+    DONE         ------   UNDEFINED   000012 (line 8), 000018 (line 10)
   LITTAB    :
-    (empty)
+    TEXT             LEN  ADDR     STATUS    PENDING
+    =X'01'           1    ------   waiting   000015 (line 9)
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
+    T0000080701F0100050F100002
+    T00000F0300F000002
+    T000012090000C00001B2000332000  (open)
 
---- Line 26    LOCCTR 001075  ------------------------------
-           +JSUB    WRREC
-  Code      : 4B100000
+--- Line 11    LOCCTR 00001B  ------------------------------------
+  PTR2     WORD     DONE
+  Code      : 000000
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-    ENDFIL     ------  UNDEFINED  001072
-    WRREC      ------  UNDEFINED  001075
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
+    DONE         ------   UNDEFINED   000012 (line 8), 000018 (line 10), 00001B (line 11)
+    PTR2         00001B   defined     -
   LITTAB    :
-    (empty)
+    TEXT             LEN  ADDR     STATUS    PENDING
+    =X'01'           1    ------   waiting   000015 (line 9)
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
+    T0000080701F0100050F100002
+    T00000F0300F000002
+    T0000120C0000C00001B2000332000000000  (open)
 
---- Line 27    LOCCTR 001079  ------------------------------
-           J        CLOOP
-  Code      : 3F2FEC
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-    ENDFIL     ------  UNDEFINED  001072
-    WRREC      ------  UNDEFINED  001075
-  LITTAB    :
-    (empty)
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC  (open)
-
---- Line 30    LOCCTR 00107C  ------------------------------
-  ENDFIL   LDA      =C'EOF'
-  Code      : 032000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    ------  waiting   00107C
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-
---- Line 31    LOCCTR 00107F  ------------------------------
-           STA      BUFFER
-  Code      : 0F2F8E
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    ------  waiting   00107C
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F030000F2F8E  (open)
-
---- Line 32    LOCCTR 001082  ------------------------------
-           LDA      THREE
-  Code      : 032F7E
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    ------  waiting   00107C
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F060000F2F8E032F7E  (open)
-
---- Line 33    LOCCTR 001085  ------------------------------
-           STA      LENGTH
-  Code      : 0F2F84
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    ------  waiting   00107C
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F090000F2F8E032F7E0F2F84  (open)
-
---- Line 34    LOCCTR 001088  ------------------------------
-           &LDA     LENGTH
-  Code      : 00100C
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    ------  waiting   00107C
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-
---- Line 35    LOCCTR 00108B  ------------------------------
-           +JSUB    WRREC
-  Code      : 4B100000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075, 00108B
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    ------  waiting   00107C
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-
---- Line 36    LOCCTR 00108F  ------------------------------
-           LDL      RETADR
-  Code      : 0B2F77
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075, 00108B
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    ------  waiting   00107C
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F030000B2F77  (open)
-
---- Line 37    LOCCTR 001092  ------------------------------
-           J        FINISH
-  Code      : 3F2000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075, 00108B
-    FINISH     ------  UNDEFINED  001092
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    ------  waiting   00107C
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-
---- Line 38    LOCCTR 001095  ------------------------------
-           LTORG
-  Code      : 454F46
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      ------  UNDEFINED  001068
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075, 00108B
-    FINISH     ------  UNDEFINED  001092
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-
---- Line 41    LOCCTR 001098  ------------------------------
-  RDREC    CLEAR    A
-  Code      : B400
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075, 00108B
-    FINISH     ------  UNDEFINED  001092
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T00109802000B400  (open)
-
---- Line 42    LOCCTR 00109A  ------------------------------
-           LDX      #0
-  Code      : 050000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075, 00108B
-    FINISH     ------  UNDEFINED  001092
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T00109805000B400050000  (open)
-
---- Line 43    LOCCTR 00109D  ------------------------------
-           LDCH     BUFFER,X
-  Code      : 53AF70
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075, 00108B
-    FINISH     ------  UNDEFINED  001092
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T00109808000B40005000053AF70  (open)
-
---- Line 44    LOCCTR 0010A0  ------------------------------
-           ADDR     A,X
-  Code      : 9001
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075, 00108B
-    FINISH     ------  UNDEFINED  001092
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980A000B40005000053AF709001  (open)
-
---- Line 45    LOCCTR 0010A2  ------------------------------
-           LDA      @PTR
-  Code      : 022000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075, 00108B
-    FINISH     ------  UNDEFINED  001092
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-
---- Line 46    LOCCTR 0010A5  ------------------------------
-           LDA      =X'05'
-  Code      : 032000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075, 00108B
-    FINISH     ------  UNDEFINED  001092
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-
---- Line 47    LOCCTR 0010A8  ------------------------------
-           COMP     =X'05'
-  Code      : 2B2000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075, 00108B
-    FINISH     ------  UNDEFINED  001092
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-
---- Line 48    LOCCTR 0010AB  ------------------------------
-           RSUB
-  Code      : 4C0000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      ------  UNDEFINED  001075, 00108B
-    FINISH     ------  UNDEFINED  001092
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000  (open)
-
---- Line 51    LOCCTR 0010AE  ------------------------------
-  WRREC    CLEAR    X
-  Code      : B410
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     ------  UNDEFINED  001092
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE02000B410  (open)
-
---- Line 52    LOCCTR 0010B0  ------------------------------
-           LDA      =C'EOF'
-  Code      : 032FE2
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     ------  UNDEFINED  001092
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE05000B410032FE2  (open)
-
---- Line 53    LOCCTR 0010B3  ------------------------------
-           +LDA     =X'05'
-  Code      : 03100000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     ------  UNDEFINED  001092
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8, 0010B3
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE09000B410032FE203100000
-
---- Line 54    LOCCTR 0010B7  ------------------------------
-           &LDA     BUFFER
-  Code      : 001010
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     ------  UNDEFINED  001092
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8, 0010B3
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE09000B410032FE203100000
-    T0010B70300F001010
-
---- Line 55    LOCCTR 0010BA  ------------------------------
-           STCH     BUFFER,X
-  Code      : 57AF53
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     ------  UNDEFINED  001092
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8, 0010B3
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE09000B410032FE203100000
-    T0010B70300F001010
-    T0010BA0300057AF53  (open)
-
---- Line 56    LOCCTR 0010BD  ------------------------------
-           NORM
-  Code      : C8
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     ------  UNDEFINED  001092
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8, 0010B3
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE09000B410032FE203100000
-    T0010B70300F001010
-    T0010BA0400057AF53C8  (open)
-
---- Line 57    LOCCTR 0010BE  ------------------------------
-           RSUB
-  Code      : 4C0000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     ------  UNDEFINED  001092
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8, 0010B3
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE09000B410032FE203100000
-    T0010B70300F001010
-    T0010BA0700057AF53C84C0000  (open)
-
---- Line 60    LOCCTR 0010C1  ------------------------------
-  FINISH   LDA      #0
-  Code      : 010000
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     0010C1  defined    -
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8, 0010B3
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE09000B410032FE203100000
-    T0010B70300F001010
-    T0010BA0700057AF53C84C0000
-    T001092030003F202C
-    T0010C103000010000  (open)
-
---- Line 61    LOCCTR 0010C4  ------------------------------
-           STA      RESULT
-  Code      : 0F2F89
-  SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     0010C1  defined    -
-    PTR        ------  UNDEFINED  0010A2
-  LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8, 0010B3
-  RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE09000B410032FE203100000
-    T0010B70300F001010
-    T0010BA0700057AF53C84C0000
-    T001092030003F202C
-    T0010C1060000100000F2F89  (open)
-
---- Line 62    LOCCTR 0010C7  ------------------------------
+--- Line 12    LOCCTR 00001E  ------------------------------------
            FLOAT
   Code      : C0
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     0010C1  defined    -
-    PTR        ------  UNDEFINED  0010A2
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
+    DONE         ------   UNDEFINED   000012 (line 8), 000018 (line 10), 00001B (line 11)
+    PTR2         00001B   defined     -
   LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8, 0010B3
+    TEXT             LEN  ADDR     STATUS    PENDING
+    =X'01'           1    ------   waiting   000015 (line 9)
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE09000B410032FE203100000
-    T0010B70300F001010
-    T0010BA0700057AF53C84C0000
-    T001092030003F202C
-    T0010C1070000100000F2F89C0  (open)
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
+    T0000080701F0100050F100002
+    T00000F0300F000002
+    T0000120D0000C00001B2000332000000000C0  (open)
 
---- Line 63    LOCCTR 0010C8  ------------------------------
-           RSUB
-  Code      : 4C0000
+--- Line 13    LOCCTR 00001F  ------------------------------------
+           CLEAR    X
+  Code      : B410
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     0010C1  defined    -
-    PTR        ------  UNDEFINED  0010A2
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
+    DONE         ------   UNDEFINED   000012 (line 8), 000018 (line 10), 00001B (line 11)
+    PTR2         00001B   defined     -
   LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8, 0010B3
+    TEXT             LEN  ADDR     STATUS    PENDING
+    =X'01'           1    ------   waiting   000015 (line 9)
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE09000B410032FE203100000
-    T0010B70300F001010
-    T0010BA0700057AF53C84C0000
-    T001092030003F202C
-    T0010C10A0000100000F2F89C04C0000  (open)
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
+    T0000080701F0100050F100002
+    T00000F0300F000002
+    T0000120F0000C00001B2000332000000000C0B410  (open)
 
---- Line 71    LOCCTR 0010CB  ------------------------------
-  PTR      WORD     BUFFER
-  Code      : 001010
+--- Line 14    LOCCTR 000021  ------------------------------------
+           ADDK     X,5
+  Code      : F81005
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     0010C1  defined    -
-    PTR        0010CB  defined    -
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
+    DONE         ------   UNDEFINED   000012 (line 8), 000018 (line 10), 00001B (line 11)
+    PTR2         00001B   defined     -
   LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    ------  waiting   0010A5, 0010A8, 0010B3
+    TEXT             LEN  ADDR     STATUS    PENDING
+    =X'01'           1    ------   waiting   000015 (line 9)
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE09000B410032FE203100000
-    T0010B70300F001010
-    T0010BA0700057AF53C84C0000
-    T001092030003F202C
-    T0010C10A0000100000F2F89C04C0000
-    T0010A203000022026
-    T0010CB0303F001010
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
+    T0000080701F0100050F100002
+    T00000F0300F000002
+    T000012120000C00001B2000332000000000C0B410F81005  (open)
 
---- Line 76    LOCCTR 0010CE  ------------------------------
+--- Line 15    LOCCTR 000024  ------------------------------------
+  DONE     RSUB
+  Code      : 4F0000
+  SYMTAB    :
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
+    DONE         000024   defined     -
+    PTR2         00001B   defined     -
+  LITTAB    :
+    TEXT             LEN  ADDR     STATUS    PENDING
+    =X'01'           1    ------   waiting   000015 (line 9)
+  RECORDS   :
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
+    T0000080701F0100050F100002
+    T00000F0300F000002
+    T000012120000C00001B2000332000000000C0B410F81005
+    T0000120300F0C0024
+    T00001803000332009
+    T00001B0303F000024
+    T000024030004F0000  (open)
+
+--- Line 16    LOCCTR 000027  ------------------------------------
            LTORG
-  Code      : 05
+  Code      : 01
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     0010C1  defined    -
-    PTR        0010CB  defined    -
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
+    DONE         000024   defined     -
+    PTR2         00001B   defined     -
   LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    0010CE  placed    -
+    TEXT             LEN  ADDR     STATUS    PENDING
+    =X'01'           1    000027   placed    -
   RECORDS   :
-    HTESTFW001000000000
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE09000B410032FE203100000
-    T0010B70300F001010
-    T0010BA0700057AF53C84C0000
-    T001092030003F202C
-    T0010C10A0000100000F2F89C04C0000
-    T0010A203000022026
-    T0010CB0303F001010
-    T0010CE0100005
-    T0010A503000032026
-    T0010A8030002B2023
-    T0010B30401F031010CE
+    HTESTFW000000000000
+    T000000020004F4B
+    T0000050303F000002
+    T0000080701F0100050F100002
+    T00000F0300F000002
+    T000012120000C00001B2000332000000000C0B410F81005
+    T0000120300F0C0024
+    T00001803000332009
+    T00001B0303F000024
+    T000024040004F000001
+    T000015030001B200F
 
---- Line 77    LOCCTR 0010CF  ------------------------------
+--- Line 17    LOCCTR 000028  ------------------------------------
            END      FIRST
   Code      : (none)
   SYMTAB    :
-    NAME       ADDR    STATUS     PENDING REFERENCES
-    EOF        001000  defined    -
-    THREE      001003  defined    -
-    ZERO       001006  defined    -
-    RETADR     001009  defined    -
-    LENGTH     00100C  defined    -
-    HEXVAL     00100F  defined    -
-    BUFFER     001010  defined    -
-    RESULT     001050  defined    -
-    LIMIT      001053  defined    -
-    FIRST      001056  defined    -
-    CLOOP      001068  defined    -
-    RDREC      001098  defined    -
-    ENDFIL     00107C  defined    -
-    WRREC      0010AE  defined    -
-    FINISH     0010C1  defined    -
-    PTR        0010CB  defined    -
+    NAME         ADDR     STATUS      PENDING REFERENCES
+    MSG          000000   defined     -
+    RESULT       000002   defined     -
+    PTR          000005   defined     -
+    FIRST        000008   defined     -
+    DONE         000024   defined     -
+    PTR2         00001B   defined     -
   LITTAB    :
-    TEXT           LEN  ADDR    STATUS    PENDING REFERENCES
-    =C'EOF'        3    001095  placed    -
-    =X'05'         1    0010CE  placed    -
+    TEXT             LEN  ADDR     STATUS    PENDING
+    =X'01'           1    000027   placed    -
   RECORDS   :
-    HTESTFW0010000000CF
-    T00100009000454F46000003000000
-    T00100F01000F1
-    T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-    T00106C09000032F9D2B2F94332000
-    T001075040004B100000
-    T001079030003F2FEC
-    T00107203000332007
-    T00107C03000032000
-    T00107F0C00F0F2F8E032F7E0F2F8400100C
-    T00108B040004B100000
-    T00108F060000B2F773F2000
-    T00109503000454F46
-    T00107C03000032016
-    T0010680401F4B101098
-    T0010980D000B40005000053AF709001022000
-    T0010A503000032000
-    T0010A8030002B2000
-    T0010AB030004C0000
-    T0010750401F4B1010AE
-    T00108B0401F4B1010AE
-    T0010AE09000B410032FE203100000
-    T0010B70300F001010
-    T0010BA0700057AF53C84C0000
-    T001092030003F202C
-    T0010C10A0000100000F2F89C04C0000
-    T0010A203000022026
-    T0010CB0303F001010
-    T0010CE0100005
-    T0010A503000032026
-    T0010A8030002B2023
-    T0010B30401F031010CE
-    E001056
+    HTESTFW000000000028
+    T000000020004F4B
+    T0000050303F000002
+    T0000080701F0100050F100002
+    T00000F0300F000002
+    T000012120000C00001B2000332000000000C0B410F81005
+    T0000120300F0C0024
+    T00001803000332009
+    T00001B0303F000024
+    T000024040004F000001
+    T000015030001B200F
+    E000008
 
-================================================================================
+========================================================================================
  FINAL OBJECT PROGRAM (H, T, E)
-================================================================================
-  HTESTFW0010000000CF
-  T00100009000454F46000003000000
-  T00100F01000F1
-  T001053190000000FF172FB00100050F2FADB410F81005F91002C44B100000
-  T00106C09000032F9D2B2F94332000
-  T001075040004B100000
-  T001079030003F2FEC
-  T00107203000332007
-  T00107C03000032000
-  T00107F0C00F0F2F8E032F7E0F2F8400100C
-  T00108B040004B100000
-  T00108F060000B2F773F2000
-  T00109503000454F46
-  T00107C03000032016
-  T0010680401F4B101098
-  T0010980D000B40005000053AF709001022000
-  T0010A503000032000
-  T0010A8030002B2000
-  T0010AB030004C0000
-  T0010750401F4B1010AE
-  T00108B0401F4B1010AE
-  T0010AE09000B410032FE203100000
-  T0010B70300F001010
-  T0010BA0700057AF53C84C0000
-  T001092030003F202C
-  T0010C10A0000100000F2F89C04C0000
-  T0010A203000022026
-  T0010CB0303F001010
-  T0010CE0100005
-  T0010A503000032026
-  T0010A8030002B2023
-  T0010B30401F031010CE
-  E001056
+========================================================================================
+  HTESTFW000000000028
+  T000000020004F4B
+  T0000050303F000002
+  T0000080701F0100050F100002
+  T00000F0300F000002
+  T000012120000C00001B2000332000000000C0B410F81005
+  T0000120300F0C0024
+  T00001803000332009
+  T00001B0303F000024
+  T000024040004F000001
+  T000015030001B200F
+  E000008
 
-================================================================================
+========================================================================================
  ERRORS (R8) - none
-================================================================================
+========================================================================================

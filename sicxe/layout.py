@@ -86,7 +86,10 @@ def compute_layout(lines: list[SourceLine]) -> Layout:
     def place_pool() -> None:
         nonlocal locctr
         for text in waiting:
-            length, _error = _literal_size(text)
+            length, error = _literal_size(text)
+            if error:
+                # Match the engine: an invalid literal occupies no pool space.
+                continue
             layout.literals[text] = locctr
             locctr += length
             placed_literals.add(text)
@@ -132,9 +135,12 @@ def compute_layout(lines: list[SourceLine]) -> Layout:
             layout.errors.append((line.number, error))
         locctr += size
 
-        if line.arg and line.arg.startswith("="):
-            if line.arg not in placed_literals and line.arg not in waiting:
-                waiting.append(line.arg)
+        if line.op in OPCODES:
+            operand, _error = decode(line.arg)
+            if operand is not None and operand.kind == "literal":
+                name = operand.name or ""
+                if name and name not in placed_literals and name not in waiting:
+                    waiting.append(name)
     else:
         if started or lines:
             layout.errors.append((None, "missing END statement"))
@@ -175,9 +181,26 @@ def is_movable(line: SourceLine) -> bool:
     """A labeled RESW/RESB/BYTE, or a labeled WORD with a decimal constant."""
     if not line.label:
         return False
-    if line.op in ("RESW", "RESB", "BYTE"):
-        return line.op == "BYTE" or (parse_decimal(line.arg) is not None and parse_decimal(line.arg) >= 0)
-    return line.op == "WORD" and _is_decimal(line.arg) and parse_decimal(line.arg) >= 0
+    if line.op == "BYTE":
+        return True
+    if line.op == "WORD":
+        return _is_decimal(line.arg)
+    if line.op in RESERVE_DIRECTIVES:
+        count = parse_decimal(line.arg)
+        return count is not None and count >= 0
+    return False
+
+
+def _stay_reason(line: SourceLine) -> str:
+    """Explain why a labeled statement is not treated as a movable variable."""
+    if line.op == "WORD":
+        operand, error = decode(line.arg)
+        if error is None and operand is not None and operand.kind == "symbol":
+            return "WORD whose operand is a label is not moved (R1.2)"
+        return "WORD operand is not a decimal constant, so it is not a variable"
+    if line.op in RESERVE_DIRECTIVES:
+        return f"{line.op} count is not a non-negative decimal constant"
+    return "not a variable definition"
 
 
 def _target_name(line: SourceLine) -> str | None:
@@ -239,10 +262,26 @@ def rearrange(lines: list[SourceLine]) -> Rearrangement:
 
     original = compute_layout(lines)
     watched: list[tuple[SourceLine, str]] = []
+    watched_numeric: list[tuple[SourceLine, int]] = []
     for line in lines:
         name = _target_name(line)
         if name is not None and _in_range(_displacement(line, original, name)):
             watched.append((line, name))
+            continue
+
+        info = OPCODES.get(line.op)
+        if info is None or info.form != 3:
+            continue
+        operand, error = decode(line.arg)
+        if error or operand is None or operand.kind != "number":
+            continue
+        if operand.mode == "immediate":
+            # An immediate number is encoded as a constant, not PC-relative.
+            continue
+        here = original.line_addresses.get(line.number)
+        value = operand.number or 0
+        if here is not None and _in_range(value - (here + 3)):
+            watched_numeric.append((line, value))
 
     accepted: list[SourceLine] = []
     decisions: list[MoveDecision] = []
@@ -257,7 +296,7 @@ def rearrange(lines: list[SourceLine]) -> Rearrangement:
                     line.label,
                     line.number,
                     False,
-                    "WORD with a label (or non-decimal) operand is never moved",
+                    _stay_reason(line),
                 )
             )
             continue
@@ -268,6 +307,12 @@ def rearrange(lines: list[SourceLine]) -> Rearrangement:
             if not _in_range(_displacement(instruction, trial, name)):
                 blocker = instruction, name
                 break
+        if blocker is None:
+            for instruction, value in watched_numeric:
+                here = trial.line_addresses.get(instruction.number)
+                if here is None or not _in_range(value - (here + 3)):
+                    blocker = instruction, f"absolute address {value:X}"
+                    break
 
         if blocker is None:
             accepted.append(line)

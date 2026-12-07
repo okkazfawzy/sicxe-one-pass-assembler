@@ -168,9 +168,10 @@ def render_trace(result: object) -> str:
         out.append("  LITTAB    :")
         out.extend(_literal_lines(entry.literals))
         out.append("  RECORDS   :")
-        out.extend(f"    {record}" for record in entry.records) if entry.records else out.append(
-            "    (none)"
-        )
+        if entry.records:
+            out.extend(f"    {record}" for record in entry.records)
+        else:
+            out.append("    (none)")
 
     out.extend(
         [

@@ -1,54 +1,17 @@
-TESTFW  START   1000
-EOF     BYTE    C'EOF'
-THREE   WORD    3
-ZERO    WORD    0
-RETADR  RESW    1
-LENGTH  RESW    1
-HEXVAL  BYTE    X'F1'
-BUFFER  RESB    64
+TESTFW  START   0
+MSG     BYTE    C'OK'
 RESULT  RESW    1
-LIMIT   WORD    255
-FIRST   STL     RETADR
-        LDA     #5
-        STA     LENGTH
+PTR     WORD    RESULT
+FIRST   LDA     #5
+        +STA    RESULT
+        &LDA    RESULT
+        &STA    DONE
+        ADD     =X'01'
+        JEQ     DONE
+PTR2    WORD    DONE
+        FLOAT
         CLEAR   X
         ADDK    X,5
-        SUBK    X,2
-        FIX
-CLOOP   +JSUB   RDREC
-        LDA     LENGTH
-        COMP    ZERO
-        JEQ     ENDFIL
-        +JSUB   WRREC
-        J       CLOOP
-ENDFIL  LDA     =C'EOF'
-        STA     BUFFER
-        LDA     THREE
-        STA     LENGTH
-        &LDA    LENGTH
-        +JSUB   WRREC
-        LDL     RETADR
-        J       FINISH
-        LTORG
-RDREC   CLEAR   A
-        LDX     #0
-        LDCH    BUFFER,X
-        ADDR    A,X
-        LDA     @PTR
-        LDA     =X'05'
-        COMP    =X'05'
-        RSUB
-WRREC   CLEAR   X
-        LDA     =C'EOF'
-        +LDA    =X'05'
-        &LDA    BUFFER
-        STCH    BUFFER,X
-        NORM
-        RSUB
-FINISH  LDA     #0
-        STA     RESULT
-        FLOAT
-        RSUB
-PTR     WORD    BUFFER
+DONE    RSUB
         LTORG
         END     FIRST

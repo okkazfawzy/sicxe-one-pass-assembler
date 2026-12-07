@@ -180,7 +180,9 @@ class LiteralTable:
     def place(self, locctr: int) -> tuple[list[LiteralRecord], int]:
         placed: list[LiteralRecord] = []
         for record in self._records.values():
-            if record.placed:
+            if record.placed or record.error:
+                # An invalid literal cannot be placed: reserving bytes for it
+                # would shift every later address without producing data.
                 continue
             record.address = locctr
             record.placed = True

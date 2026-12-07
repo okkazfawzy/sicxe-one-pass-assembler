@@ -282,12 +282,7 @@ def assemble_lines(lines: list[SourceLine], hint: str = "PROG") -> AssemblyRepor
             error(line, encoded.error)
         elif encoded.data:
             code = encoded.data
-            writer.write(
-                address,
-                encoded.data,
-                encoded.mask,
-                cut_after=encoded.deferred,
-            )
+            writer.write(address, encoded.data, encoded.mask)
 
         locctr += size
         snapshot(line, address, code, error_start)
