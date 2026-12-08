@@ -12,7 +12,7 @@ automatically - and shows, for the selected line:
   correction records coloured) and, at END, the E record;
 * the R1 rearrangement report and the final object program.
 
-No assembly logic lives here; see :mod:`ui.step_model` for the explanations.
+No assembly logic lives here; see :mod:`GUI.step_model` for the explanations.
 """
 
 from __future__ import annotations
@@ -46,6 +46,16 @@ CORRECTION_BG = "#3b2a10"
 CHANGED_BG = Palette.accent_soft
 
 
+METRIC_HELP = {
+    "line": "Line number in your source file of the statement being assembled",
+    "locctr": "LOCCTR: the address counter - where the next byte will go",
+    "symbols": "Labels in SYMTAB (in brackets: how many are still undefined forward references)",
+    "literals": "Literals in LITTAB (in brackets: how many wait for the next LTORG or END)",
+    "records": "T (text) records already written to the object program",
+    "errors": "Errors found up to and including this step",
+}
+
+
 def _window_geometry(widget: tk.Misc) -> str:
     """A large window that still fits the screen the user actually has."""
     width = min(1440, widget.winfo_screenwidth() - 80)
@@ -56,9 +66,26 @@ def _window_geometry(widget: tk.Misc) -> str:
 class StepperView(ttk.Frame):
     """The whole step-by-step viewer; can live in any Tk container."""
 
-    def __init__(self, master: tk.Misc, *, fonts, report=None, title: str = "", source_name: str = "") -> None:
+    def __init__(
+        self,
+        master: tk.Misc,
+        *,
+        fonts,
+        report=None,
+        title: str = "",
+        source_name: str = "",
+        embedded: bool = False,
+        on_step=None,
+        on_problem=None,
+    ) -> None:
         super().__init__(master, style="Bg.TFrame")
         self.fonts = fonts
+        # ``embedded`` means a host window (the studio) owns file handling, so
+        # the Open/Sample/Follow controls are not drawn here.
+        self.embedded = embedded
+        self.on_step = on_step
+        self.on_problem = on_problem
+        self.on_play_state = None
         self.report = None
         self.index = 0
         self._playing = False
@@ -124,25 +151,25 @@ class StepperView(ttk.Frame):
             "Speed 1×", self.cycle_speed, tip="Cycle through ½×, 1×, 2× and 4×"
         )
 
-        button(
-            "Open…", self.open_file, tip="Open another SIC/XE source file  ·  Ctrl+O"
-        )
-        button(
-            "Sample", self.load_sample, tip="Reload the bundled TESTFW program"
-        )
-
         self.follow_var = tk.BooleanVar(value=True)
-        follow = ttk.Checkbutton(
-            buttons, text="Follow live", variable=self.follow_var, takefocus=0
-        )
-        follow.pack(side="left", padx=(10, 2))
-        hand_cursor(follow)
-        self._tooltips.append(
-            attach(
-                follow,
-                "Refresh this window when the workbench assembles new edits",
+        if not self.embedded:
+            button(
+                "Open…", self.open_file, tip="Open another SIC/XE source file  ·  Ctrl+O"
             )
-        )
+            button(
+                "Sample", self.load_sample, tip="Reload the bundled TESTFW program"
+            )
+            follow = ttk.Checkbutton(
+                buttons, text="Follow live", variable=self.follow_var, takefocus=0
+            )
+            follow.pack(side="left", padx=(10, 2))
+            hand_cursor(follow)
+            self._tooltips.append(
+                attach(
+                    follow,
+                    "Refresh this window when the workbench assembles new edits",
+                )
+            )
 
         self.step_label = ttk.Label(bar, text="Step 0 / 0", style="Accent.TLabel")
         self.step_label.pack(side="right", padx=(12, 0))
@@ -175,6 +202,7 @@ class StepperView(ttk.Frame):
             card.grid(row=0, column=column, sticky="nsew", padx=(0 if column == 0 else 6, 0))
             strip.columnconfigure(column, weight=1, uniform="m")
             self.metrics[key] = card
+            self._tooltips.append(attach(card, METRIC_HELP[key]))
 
     def _build_hint(self) -> None:
         hint = ttk.Frame(self, style="Card.TFrame", padding=(15, 4))
@@ -233,7 +261,7 @@ class StepperView(ttk.Frame):
         tab.rowconfigure(0, weight=1)
         tab.columnconfigure(0, weight=1)
         self.listing.bind("<<TreeviewSelect>>", self._listing_selected)
-        notebook.add(tab, text="Rearranged program")
+        notebook.add(tab, text="Rearranged")
 
         # R1 report
         self.r1_table = DataTable(
@@ -248,13 +276,27 @@ class StepperView(ttk.Frame):
         )
         self.r1_table.tree.tag_configure("moved", foreground=Palette.success)
         self.r1_table.tree.tag_configure("stayed", foreground=Palette.warning)
-        notebook.add(self.r1_table, text="R1 rearrangement")
+        notebook.add(self.r1_table, text="R1")
 
         # Final object program
         final = ttk.Frame(notebook, style="Card.TFrame")
         self.final_view = ScrollText(final, fonts=self.fonts, color_records=True)
         self.final_view.pack(fill="both", expand=True, padx=6, pady=6)
-        notebook.add(final, text="Final object")
+        notebook.add(final, text="Object")
+
+        # R8 problems
+        self.problem_table = DataTable(
+            notebook,
+            columns=[
+                ("line", "Line", 56, "w"),
+                ("message", "Problem", 420, "w"),
+            ],
+            empty_text="No problems: the program assembles cleanly.",
+            on_activate=self._problem_activated,
+        )
+        self.problem_table.tree.tag_configure("bad", foreground=Palette.danger)
+        notebook.add(self.problem_table, text="Problems")
+        self._problem_tab = self.problem_table
 
     # ----------------------------------------------------------- right side
     def _build_state(self, parent: ttk.Frame) -> None:
@@ -264,16 +306,30 @@ class StepperView(ttk.Frame):
         self.where_label = self._section(card, "CURRENT LINE")
         inner = tk.Frame(card, background=Palette.surface, padx=14, pady=4)
         inner.pack(fill="x")
+        top = tk.Frame(inner, background=Palette.surface)
+        top.pack(fill="x")
+        self.badge = tk.Label(
+            top, text="", font=self.fonts.small_bold, background=Palette.raised,
+            foreground=Palette.text_soft, padx=10, pady=3,
+        )
+        self.badge.pack(side="right", padx=(8, 0))
         self.statement_label = tk.Label(
-            inner, text="", font=self.big_mono, background=Palette.surface,
+            top, text="", font=self.big_mono, background=Palette.surface,
             foreground=Palette.accent, anchor="w",
         )
-        self.statement_label.pack(fill="x")
+        self.statement_label.pack(side="left", fill="x", expand=True)
+        row = tk.Frame(inner, background=Palette.surface)
+        row.pack(fill="x", pady=(0, 4))
         self.code_label = tk.Label(
-            inner, text="", font=self.code_mono, background=Palette.surface,
+            row, text="", font=self.code_mono, background=Palette.surface,
             foreground=Palette.text, anchor="w",
         )
-        self.code_label.pack(fill="x", pady=(2, 4))
+        self.code_label.pack(side="left")
+        self.next_label = tk.Label(
+            row, text="", font=self.fonts.small, background=Palette.surface,
+            foreground=Palette.muted, anchor="e",
+        )
+        self.next_label.pack(side="right")
 
         self._section(card, "WHAT THE ASSEMBLER DID")
         self.events = tk.Text(
@@ -293,38 +349,40 @@ class StepperView(ttk.Frame):
         split.pack(fill="both", expand=True, pady=(9, 0))
 
         tables = ttk.Panedwindow(split, orient="horizontal")
-        split.add(tables, weight=3)
+        split.add(tables, weight=2)
 
         sym_frame = ttk.Frame(tables, style="Card.TFrame")
-        self.sym_note = self._section(sym_frame, "SYMTAB", "")
+        self.sym_note = self._section(sym_frame, "SYMTAB  ·  labels", "")
         self.sym_table = DataTable(
             sym_frame,
             columns=[
                 ("name", "Name", 90, "w"),
-                ("address", "Address", 74, "w"),
-                ("status", "Status", 82, "w"),
+                ("address", "Address", 86, "w"),
+                ("status", "Status", 96, "w"),
                 ("pending", "Pending forward refs", 200, "w"),
             ],
             empty_text="SYMTAB is empty",
         )
         self.sym_table.tree.tag_configure("changed", background=CHANGED_BG)
+        self.sym_table.tree.configure(height=4)
         self.sym_table.pack(fill="both", expand=True, padx=8, pady=(0, 8))
         tables.add(sym_frame, weight=1)
 
         lit_frame = ttk.Frame(tables, style="Card.TFrame")
-        self.lit_note = self._section(lit_frame, "LITTAB", "")
+        self.lit_note = self._section(lit_frame, "LITTAB  ·  literals", "")
         self.lit_table = DataTable(
             lit_frame,
             columns=[
                 ("text", "Literal", 80, "w"),
                 ("length", "Len", 44, "w"),
-                ("address", "Address", 74, "w"),
-                ("status", "Status", 70, "w"),
+                ("address", "Address", 86, "w"),
+                ("status", "Status", 88, "w"),
                 ("pending", "Pending refs", 160, "w"),
             ],
             empty_text="LITTAB is empty",
         )
         self.lit_table.tree.tag_configure("changed", background=CHANGED_BG)
+        self.lit_table.tree.configure(height=4)
         self.lit_table.pack(fill="both", expand=True, padx=8, pady=(0, 8))
         tables.add(lit_frame, weight=1)
 
@@ -342,7 +400,7 @@ class StepperView(ttk.Frame):
                 font=self.fonts.small,
             ).pack(side="left", padx=(0, 8))
         self.records = tk.Text(
-            rec_frame, height=10, wrap="none", bd=0, highlightthickness=0,
+            rec_frame, height=7, wrap="none", bd=0, highlightthickness=0,
             background=Palette.editor_bg, foreground=Palette.text,
             font=self.fonts.mono_small, padx=12, pady=8, cursor="arrow",
         )
@@ -396,14 +454,37 @@ class StepperView(ttk.Frame):
             for d in report.rearrangement.decisions
         )
         self.final_view.set_text(report.object_text)
+        self._paint_problems(report)
         name = self._source_name or report.program_name or "program"
         self.file_note.configure(text=f"{name} · {len(snaps)} steps")
         self._update_window_title()
         self.scale.configure(to=max(0, len(snaps) - 1))
         self.go(previous_index)
 
+    def _paint_problems(self, report) -> None:
+        errors = list(report.errors)
+        self.problem_table.set_rows(
+            (("-" if e.line_number is None else e.line_number, e.message), ("bad",))
+            for e in errors
+        )
+        label = f"Problems ({len(errors)})" if errors else "Problems"
+        try:
+            self.left_notebook.tab(self._problem_tab, text=label)
+        except tk.TclError:  # pragma: no cover
+            pass
+
+    def _problem_activated(self, values) -> None:
+        if self.on_problem is None:
+            return
+        try:
+            self.on_problem(int(values[0]))
+        except ValueError:
+            pass
+
     def _update_window_title(self) -> None:
         """Keep the OS window title in sync when a file is opened here."""
+        if self.embedded:
+            return  # the host window owns its title
         top = self.winfo_toplevel()
         name = self._source_name or "program"
         try:
@@ -416,7 +497,7 @@ class StepperView(ttk.Frame):
 
     # ============================================================== file menu
     def open_file(self) -> None:
-        from app.service import PROJECT_ROOT
+        from .service import PROJECT_ROOT
 
         chosen = filedialog.askopenfilename(
             parent=self.winfo_toplevel(),
@@ -434,7 +515,7 @@ class StepperView(ttk.Frame):
     def load_path(self, path: str | Path) -> bool:
         """Assemble ``path`` and display it without touching the workbench."""
         try:
-            from app.service import AssemblerService
+            from .service import AssemblerService
 
             report = AssemblerService().assemble_file(path)
         except OSError as error:
@@ -451,7 +532,7 @@ class StepperView(ttk.Frame):
         return True
 
     def load_sample(self) -> None:
-        from app.service import AssemblerService, load_sample
+        from .service import AssemblerService, load_sample
 
         text, hint = load_sample()
         self._source_name = "TESTFW.txt"
@@ -464,6 +545,8 @@ class StepperView(ttk.Frame):
     def go(self, index: int) -> None:
         if self.report is None or not self.report.snapshots:
             self.step_label.configure(text="No trace (empty program)")
+            if self.on_step is not None:
+                self.on_step(None)
             return
         snaps = self.report.snapshots
         index = max(0, min(index, len(snaps) - 1))
@@ -478,9 +561,14 @@ class StepperView(ttk.Frame):
 
         self._paint_header(current, index, len(snaps))
         self._paint_events(explanation)
+        self._paint_badge(current, explanation)
+        self._paint_next(snaps, index)
+        self._pulse(self.events)
         self._paint_tables(previous, current)
         self._paint_records(records)
         self._paint_metrics(current)
+        if self.on_step is not None:
+            self.on_step(current)
 
         self._syncing = True
         try:
@@ -493,6 +581,15 @@ class StepperView(ttk.Frame):
             self.listing.see(iid)
         finally:
             self._syncing = False
+
+    def index_for_line(self, line: int) -> int | None:
+        """First step whose source line is ``line`` (None when not executed)."""
+        if self.report is None:
+            return None
+        for i, snap in enumerate(self.report.snapshots):
+            if snap.line_number == line:
+                return i
+        return None
 
     def first(self) -> None:
         self.stop()
@@ -520,6 +617,8 @@ class StepperView(ttk.Frame):
             self.go(0)
         self._playing = True
         self.play_button.configure(text="⏸ Pause")
+        if self.on_play_state is not None:
+            self.on_play_state(True)
         self._schedule()
 
     def stop(self) -> None:
@@ -532,6 +631,8 @@ class StepperView(ttk.Frame):
             self._play_job = None
         if hasattr(self, "play_button"):
             self.play_button.configure(text="▶ Play")
+            if self.on_play_state is not None:
+                self.on_play_state(False)
 
     def cycle_speed(self) -> None:
         self._speed = (self._speed + 1) % len(SPEEDS)
@@ -557,6 +658,56 @@ class StepperView(ttk.Frame):
         else:
             self.code_label.configure(text="no object code", foreground=Palette.muted)
 
+    BADGES = {
+        "forward": ("FORWARD REFERENCE", Palette.warning),
+        "resolve": ("SYMBOL RESOLVED", Palette.success),
+        "correction": ("CORRECTION RECORD", "#fdba74"),
+        "literal": ("LITERAL", Palette.literal),
+        "error": ("ERROR", Palette.danger),
+        "define": ("LABEL DEFINED", Palette.label),
+    }
+
+    def _paint_badge(self, snap, explanation) -> None:
+        """One coloured word that says what kind of step this is."""
+        kinds = [event.kind for event in explanation.events]
+        for kind in ("error", "correction", "resolve", "forward", "literal", "define"):
+            if kind in kinds:
+                text, colour = self.BADGES[kind]
+                break
+        else:
+            line = self._source_line(snap.line_number)
+            fmt = instruction_format(line.op) if line is not None else ""
+            text = "DIRECTIVE" if fmt == "Directive" else "INSTRUCTION" if snap.code else "STEP"
+            colour = Palette.directive if text == "DIRECTIVE" else Palette.accent
+        self.badge.configure(text=f"  {text}  ", foreground=colour)
+
+    def _paint_next(self, snaps, index: int) -> None:
+        if index + 1 < len(snaps):
+            nxt = snaps[index + 1]
+            self.next_label.configure(
+                text=f"next  ▸  line {nxt.line_number}:  {' '.join(nxt.statement.split())}"
+            )
+        else:
+            self.next_label.configure(text="last step  ·  the object program is complete")
+
+    def _pulse(self, widget: tk.Text, step: int = 0, steps: int = 7) -> None:
+        """Flash the explanation box so a step change is visible."""
+        from .widgets import blend
+
+        job = getattr(self, "_pulse_job", None)
+        if step == 0 and job is not None:
+            try:
+                self.after_cancel(job)
+            except tk.TclError:
+                pass
+        widget.configure(background=blend(Palette.accent_soft, Palette.editor_bg, step / steps))
+        if step < steps:
+            self._pulse_job = self.after(
+                40, lambda: self._pulse(widget, step + 1, steps)
+            )
+        else:
+            self._pulse_job = None
+
     def _paint_events(self, explanation) -> None:
         text = self.events
         text.configure(state="normal")
@@ -576,7 +727,7 @@ class StepperView(ttk.Frame):
             lines = None
         if not lines:
             lines = int(text.index("end-1c").split(".")[0])
-        text.configure(height=max(4, min(12, lines + 1)))
+        text.configure(height=max(3, min(8, (lines or 3) + 1)))
 
     def _paint_tables(self, previous, current) -> None:
         prev_syms = {r.name: r for r in previous.symbols} if previous else {}
@@ -773,29 +924,7 @@ class StepperWindow(tk.Toplevel):
 
 
 def launch_stepper(source: str | Path | None = None) -> None:
-    """Open the stepper on its own (``python main.py --step [FILE]``)."""
-    from app.service import AssemblerService, load_sample
+    """Open the step-by-step studio (``python main.py --step [FILE]``)."""
+    from .studio import launch_studio
 
-    service = AssemblerService()
-    if source is not None and Path(source).is_file():
-        report = service.assemble_file(source)
-        name = Path(source).name
-    else:
-        text, hint = load_sample()
-        report = service.assemble_text(text, hint)
-        name = hint
-
-    root = tk.Tk()
-    theme = Theme(root)
-    root.title(f"SIC/XE Studio · Step-by-step assembly · {name}")
-    root.geometry(_window_geometry(root))
-    root.minsize(1100, 700)
-    view = StepperView(
-        root,
-        fonts=theme.fonts,
-        report=report,
-        source_name=Path(source).name if source is not None and Path(source).is_file() else "TESTFW.txt",
-    )
-    view.pack(fill="both", expand=True)
-    view.bind_keys(root)
-    root.mainloop()
+    launch_studio(source)

@@ -4,7 +4,7 @@ A complete implementation of the **One-Pass SIC/XE Assembler** project
 described in [`docs/Project_ONE_PASS.pdf`](docs/Project_ONE_PASS.pdf), written in
 pure Python with a Tkinter GUI as the optional bonus.
 
-The assembler core lives in `sicxe/`; `app/` handles files, `ui/` provides the
+The assembler core lives in `sicxe/`; `app/` handles files, `GUI/` provides the
 optional desktop workbench, and `main.py` provides the command line entry
 point. All three layers are part of a clean-room implementation; no legacy or
 third-party assembler code remains in the project.
@@ -84,7 +84,7 @@ source.
 | **R6** H/T/E records, cutting, half-byte mask | `sicxe/records.py` |
 | **R7–R8** trace and errors | `sicxe/trace.py`, `sicxe/engine.py` |
 | CLI and file outputs | `main.py`, `app/service.py` |
-| Bonus GUI | `ui/` |
+| Bonus GUI | `GUI/` |
 
 ---
 
@@ -182,7 +182,7 @@ dummy zeros and mask `000`; its later correction record carries the real mask.
 main.py                  command-line entry point
 app/service.py           file handling and output writer
 sicxe/                   assembler core from parsing through trace
-ui/                      Tkinter workbench (bonus)
+GUI/                      Tkinter workbench (bonus)
 input/                   sample programs
 tests/                   unit tests
 docs/                    assignment PDF
@@ -191,39 +191,34 @@ output/                  generated deliverables
 
 ---
 
-## Graphical interface (bonus)
+## Graphical interface: SIC/XE Step Studio (bonus)
 
-`python main.py --gui` opens a workbench with:
+`python main.py --gui` (or `--step`) opens **one** window that is focused on the
+step-by-step trace:
 
-- an editable source editor with line numbers and error-line highlighting;
-- **Assemble** (`F5` or `Ctrl+Enter`) runs the whole pipeline in memory;
-- **Step by step** (`F6`) opens the R7 trace as a viewer: play, pause, scrub,
-  step with the arrow keys, and watch SYMTAB, LITTAB and the H/T records change
-  line by line; the viewer has its own **Open…** (`Ctrl+O`) and **Sample**
-  buttons, so it also runs on its own with `python main.py --step`;
-- tabs for **Object**, **Rearranged**, **Trace**, **Symbols**, **Literals** and
-  **Problems**;
-- double-click a problem to jump to its source line;
-- **Open**, **Save**, **Sample** and **Export** commands;
-- hover feedback throughout: tooltips explain the toolbar, table rows highlight
-  under the pointer, and the summary cards lift on hover;
-- summary cards for program, start, length, entry point, record count and
-  problem count, plus a status bar with the latest result.
+- **Source tab** - an editable editor with syntax colours and line numbers.
+  Open a file (`Ctrl+O`), fix it, save it (`Ctrl+S`); the trace is rebuilt as
+  you type and keeps your current step.
+- The current step is highlighted in the editor; click a line number to jump
+  to that step.
+- **Play / Pause / Prev / Next / slider** walk through the R7 trace; each step
+  shows the statement, LOCCTR, object code, a plain-language explanation of
+  what the one-pass algorithm did, SYMTAB, LITTAB and every H/T/E record so far
+  (new records green, correction records orange).
+- Left tabs: **Source**, **Rearranged** (assembled order), **R1** (what moved
+  and why), **Object** (final H/T/E) and **Problems** (double-click jumps to
+  the line).
+- **📁 folder button** picks the output folder; **Export** (`Ctrl+E`) writes the object, trace and rearranged files into a
+  folder you choose. **Guide** (`F1`) explains every panel and colour.
+- Hover tooltips, animated metric cards, toasts and a status bar.
 
-Keyboard shortcuts: `Ctrl+O` open, `Ctrl+S` save source, `Ctrl+Shift+S` save
-source as, `Ctrl+E` export outputs, `Ctrl+F` find, `F5` assemble, `F6` step
-through the trace. Inside the stepper: `←`/`→` step, `Home`/`End` jump,
-`Space` play or pause, `Ctrl+O` open a file, `Esc` close.
+Keys: `Ctrl+O` open, `Ctrl+S` save, `Ctrl+Shift+S` save as, `Ctrl+E` export, `Ctrl+Shift+E` choose the export folder,
+`F5` play/pause, `F9`/`F10` or `Alt+←`/`Alt+→` step, `Alt+Home`/`Alt+End`
+first/last. When the editor is not focused, `←` `→` `Home` `End` `Space` also
+work (`Esc` leaves the editor).
 
-The same windows can also be started with `python -m ui` and `python -m ui
---step`.
-
-An open stepper follows the editor: when live assembly produces a new report,
-the viewer refreshes and keeps the current step instead of jumping back to
-START. Clear **Follow live** to freeze it, and press `F6` to reopen the viewer
-at the line where the editor cursor is. Opening a file from inside the viewer
-freezes the sync too, so the viewer keeps showing that file; `F6` in the
-workbench points it back at the editor.
+The earlier assemble-and-inspect workbench is still available with
+`python main.py --workbench`.
 
 ---
 
@@ -241,8 +236,8 @@ python main.py [source] [-o OUTPUT_DIR] [-n BASE_NAME]
 | `-n`, `--name` | output base name (default `<source>_student`) |
 | `--print-object` | also print the object program |
 | `--print-trace` | also print the trace |
-| `--gui` | open the GUI instead |
-| `--step` | open the step-by-step trace viewer instead |
+| `--gui`, `--step` | open the step-by-step studio instead |
+| `--workbench` | open the classic workbench |
 
 Exit codes: `0` clean assembly, `1` source errors, `2` missing input file.
 

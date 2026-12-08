@@ -19,7 +19,7 @@ flowchart LR
     User[User]
     Source[Assembly source file or editor text]
     CLI[CLI: main.py]
-    GUI[Desktop workbench: ui/]
+    GUI[Desktop workbench: GUI/]
     Service[Application service: app/service.py]
     Core[Assembler core: sicxe/]
     Outputs[(Object, trace, rearranged source)]
@@ -43,12 +43,12 @@ is a separate service operation used by the CLI and GUI export action.
 flowchart TB
     subgraph Interfaces
         Main[main.py<br/>argument parsing and CLI]
-        Editor[ui/editor.py<br/>editing, syntax colors, line gutter]
-        Workbench[ui/workbench.py<br/>window, tabs, actions, async job handling]
-        Widgets[ui/widgets.py<br/>tables, metrics, scrollable views]
-        Theme[ui/theme.py<br/>palette, fonts, ttk styles]
-        Stepper[ui/stepper.py + step_model.py<br/>step-by-step R7 viewer]
-        Hover[ui/hover.py<br/>tooltips and row highlighting]
+        Editor[GUI/editor.py<br/>editing, syntax colors, line gutter]
+        Workbench[GUI/workbench.py<br/>window, tabs, actions, async job handling]
+        Widgets[GUI/widgets.py<br/>tables, metrics, scrollable views]
+        Theme[GUI/theme.py<br/>palette, fonts, ttk styles]
+        Stepper[GUI/stepper.py + step_model.py<br/>step-by-step R7 viewer]
+        Hover[GUI/hover.py<br/>tooltips and row highlighting]
     end
 
     Service[app/service.py<br/>file I/O facade]
@@ -86,7 +86,7 @@ flowchart TB
     Encoder --> Machine
 ```
 
-`main.py`, `app/`, `sicxe/`, and `ui/` are the complete implementation; the
+`main.py`, `app/`, `sicxe/`, and `GUI/` are the complete implementation; the
 working tree contains no legacy or third-party assembler code.
 
 ## 4. Assembly and data flow
@@ -263,10 +263,10 @@ another emulator is outside this application's security boundary.
 | `sicxe/encoder.py` | Instruction and data encoding |
 | `sicxe/records.py` | H/T/E records, text cutting, relocation masks |
 | `sicxe/trace.py` | Diagnostics and trace rendering |
-| `ui/workbench.py` | GUI layout, live assembly lifecycle, output display/export |
-| `ui/editor.py` | Source editor, highlighting, error navigation |
-| `ui/widgets.py` / `ui/theme.py` | Reusable GUI widgets and appearance |
-| `ui/stepper.py` | Step-by-step R7 viewer window and playback controls |
-| `ui/step_model.py` | Tkinter-free trace explanations and record classification |
-| `ui/hover.py` | Tooltips, pointer cursors and tree-row highlighting |
+| `GUI/workbench.py` | GUI layout, live assembly lifecycle, output display/export |
+| `GUI/editor.py` | Source editor, highlighting, error navigation |
+| `GUI/widgets.py` / `GUI/theme.py` | Reusable GUI widgets and appearance |
+| `GUI/stepper.py` | Step-by-step R7 viewer window and playback controls |
+| `GUI/step_model.py` | Tkinter-free trace explanations and record classification |
+| `GUI/hover.py` | Tooltips, pointer cursors and tree-row highlighting |
 

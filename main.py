@@ -14,12 +14,14 @@ Print the object program or the trace as well::
 
     python main.py input/TEST_CUSTOM.txt --print-object --print-trace
 
-Start the desktop workbench::
+Start the step-by-step studio (open, edit, step through, export)::
 
     python main.py --gui
     python main.py input/TESTFW.txt --gui
     python main.py --step
     python main.py input/TESTFW.txt --step
+
+The classic workbench is still available with ``--workbench``.
 """
 
 from __future__ import annotations
@@ -76,7 +78,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--gui",
         action="store_true",
-        help="open the desktop workbench instead of assembling from the console",
+        help="open the step-by-step studio instead of assembling from the console",
+    )
+    parser.add_argument(
+        "--workbench",
+        action="store_true",
+        help="open the classic assemble-and-inspect workbench",
     )
     parser.add_argument(
         "--step",
@@ -142,16 +149,16 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
     source = Path(args.source)
-    if args.step:
+    if args.step or args.gui:
         _enable_dpi_awareness()
-        from ui.stepper import launch_stepper
+        from GUI.studio import launch_studio
 
-        launch_stepper(source if source.is_file() else None)
+        launch_studio(source if source.is_file() else None)
         return 0
 
-    if args.gui:
+    if args.workbench:
         _enable_dpi_awareness()
-        from ui.workbench import Workbench
+        from GUI.workbench import Workbench
 
         app = Workbench(initial_source=source if source.is_file() else None)
         app.mainloop()

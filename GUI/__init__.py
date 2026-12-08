@@ -1,6 +1,6 @@
 """Tkinter front end for the one-pass SIC/XE assembler.
 
-Imports are lazy so that pure helpers such as :mod:`ui.step_model` can be
+Imports are lazy so that pure helpers such as :mod:`GUI.step_model` can be
 imported (and unit tested) on machines without Tkinter.
 """
 

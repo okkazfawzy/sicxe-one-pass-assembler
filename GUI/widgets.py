@@ -214,6 +214,8 @@ class MetricCard(ttk.Frame):
         self._caption.pack(anchor="w")
         self._value.pack(anchor="w", pady=(1, 0))
 
+        self._shown: str | None = None
+        self._fade_job: str | None = None
         for widget in (self, self._caption, self._value):
             widget.bind("<Enter>", self._hover_in, add="+")
             widget.bind("<Leave>", self._hover_out, add="+")
@@ -230,8 +232,33 @@ class MetricCard(ttk.Frame):
         self._value.configure(background=Palette.raised)
 
     def set_value(self, value: str, color: str | None = None) -> None:
+        """Show ``value``; a changed value flashes the accent colour and fades."""
+        base = color or Palette.text
+        changed = self._shown is not None and value != self._shown
+        self._shown = value
         self._value.configure(text=value)
-        if color:
-            self._value.configure(foreground=color)
+        if self._fade_job is not None:
+            try:
+                self.after_cancel(self._fade_job)
+            except tk.TclError:
+                pass
+            self._fade_job = None
+        if changed:
+            self._fade(0, base)
         else:
-            self._value.configure(foreground=Palette.text)
+            self._value.configure(foreground=base)
+
+    def _fade(self, step: int, base: str, steps: int = 8) -> None:
+        self._value.configure(foreground=blend(Palette.accent_hover, base, step / steps))
+        if step < steps:
+            self._fade_job = self.after(45, lambda: self._fade(step + 1, base, steps))
+        else:
+            self._fade_job = None
+
+
+def blend(first: str, second: str, amount: float) -> str:
+    """Linear mix of two ``#rrggbb`` colours (``amount`` 0 -> first, 1 -> second)."""
+    amount = max(0.0, min(1.0, amount))
+    a = [int(first[i : i + 2], 16) for i in (1, 3, 5)]
+    b = [int(second[i : i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * amount):02x}" for x, y in zip(a, b))

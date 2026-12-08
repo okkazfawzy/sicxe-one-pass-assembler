@@ -26,6 +26,7 @@ class CodeEditor(tk.Frame):
         fonts,
         on_change: Callable[[], None] | None = None,
         on_cursor: Callable[[int, int], None] | None = None,
+        on_line_click: Callable[[int], None] | None = None,
     ) -> None:
         super().__init__(
             master,
@@ -38,6 +39,7 @@ class CodeEditor(tk.Frame):
         self.fonts = fonts
         self._on_change = on_change
         self._on_cursor = on_cursor
+        self._on_line_click = on_line_click
         self._silent = False
         self._highlight_job: str | None = None
         self._flash_job: str | None = None
@@ -146,6 +148,30 @@ class CodeEditor(tk.Frame):
                 self.after_cancel(self._flash_job)
             self._flash_job = self.after(700, self._clear_flash)
 
+    def set_done_lines(self, lines) -> None:
+        """Mark lines that have already been assembled (green line numbers)."""
+        self.gutter.configure(state="normal")
+        self.gutter.tag_remove("done", "1.0", "end")
+        count = self.line_count()
+        for line in lines:
+            if 1 <= line <= count:
+                self.gutter.tag_add("done", f"{line}.0", f"{line}.end")
+        self.gutter.tag_raise("step")
+        self.gutter.configure(state="disabled")
+
+    def set_step_line(self, line: int | None, *, done_upto: int = 0) -> None:
+        """Mark the line the step viewer is on (and keep it in view)."""
+        text = self.text
+        text.tag_remove("step_line", "1.0", "end")
+        self.gutter.configure(state="normal")
+        self.gutter.tag_remove("step", "1.0", "end")
+        if line and 1 <= line <= self.line_count():
+            text.tag_add("step_line", f"{line}.0", f"{line}.end+1c")
+            text.tag_lower("step_line")
+            text.see(f"{line}.0")
+            self.gutter.tag_add("step", f"{line}.0", f"{line}.end")
+        self.gutter.configure(state="disabled")
+
     def focus_editor(self) -> None:
         self.text.focus_set()
 
@@ -187,10 +213,13 @@ class CodeEditor(tk.Frame):
         text.tag_configure("error_line", background=Palette.danger_soft)
         text.tag_configure("current_line", background=Palette.current_line)
         text.tag_configure("flash", background=Palette.accent_soft)
+        text.tag_configure("step_line", background="#12413d")
         text.tag_configure("match", background="#3c3413")
 
         self.gutter.tag_configure("cur", foreground=Palette.accent)
         self.gutter.tag_configure("err", foreground=Palette.danger)
+        self.gutter.tag_configure("done", foreground=Palette.success)
+        self.gutter.tag_configure("step", foreground=Palette.accent_ink, background=Palette.accent)
 
     def _bind(self) -> None:
         text = self.text
@@ -285,6 +314,8 @@ class CodeEditor(tk.Frame):
         index = self.gutter.index(f"@{event.x},{event.y}")
         line = int(str(index).split(".")[0])
         self.goto_line(line, flash=False)
+        if self._on_line_click is not None:
+            self._on_line_click(line)
         return "break"
 
     def _paint_current_line(self) -> None:

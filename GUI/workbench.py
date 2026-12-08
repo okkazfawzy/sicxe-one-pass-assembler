@@ -16,7 +16,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-from app.service import (
+from .service import (
     DEFAULT_OUTPUT_DIR,
     PROJECT_ROOT,
     AssemblerService,

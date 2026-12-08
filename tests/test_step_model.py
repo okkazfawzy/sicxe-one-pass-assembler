@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 
 from sicxe import assemble_text
-from ui.step_model import (
+from GUI.step_model import (
     classify_records,
     explain_step,
     group_bytes,

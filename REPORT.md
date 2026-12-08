@@ -48,7 +48,7 @@ lecturer's supplied `TESTFW_obj.pdf` byte for byte.
 | Artifact | Location |
 | --- | --- |
 | Assembler source | `sicxe/`, `app/`, `main.py` |
-| GUI source | `ui/` |
+| GUI source | `GUI/` |
 | Build/run instructions | `README.md` |
 | Object program | `TESTFW_student_obj.txt` (also `output/`) |
 | Trace file | `TESTFW_student_trace.txt` (also `output/`) |
@@ -64,7 +64,7 @@ lecturer's supplied `TESTFW_obj.pdf` byte for byte.
 The project keeps the assembler logic completely separate from the interfaces.
 
 ```text
-        main.py / ui/          (view + entry points)
+        main.py / GUI/          (view + entry points)
                     |
                     v
         app/service.py         (application service: files, output names)
@@ -80,7 +80,7 @@ The project keeps the assembler logic completely separate from the interfaces.
 - **Service** — `app/service.py` converts source text/files into an
   `AssemblyReport` and writes the three output files. It is the only place
   that knows output file names.
-- **View** — `main.py` is the command-line view; `ui/` is the Tkinter view.
+- **View** — `main.py` is the command-line view; `GUI/` is the Tkinter view.
   Both call the same `AssemblerService`.
 
 ### Module responsibilities
@@ -98,9 +98,9 @@ The project keeps the assembler logic completely separate from the interfaces.
 | `sicxe/trace.py` | Per-line snapshots and trace rendering |
 | `sicxe/engine.py` | One-pass main loop and `AssemblyReport` |
 | `app/service.py` | File I/O, output writer and base-name policy |
-| `ui/workbench.py` | GUI layout, live assembly lifecycle, tabs and export |
-| `ui/editor.py` | Source editor, line numbers, highlighting, error navigation |
-| `ui/widgets.py` / `ui/theme.py` | Reusable GUI widgets and appearance |
+| `GUI/workbench.py` | GUI layout, live assembly lifecycle, tabs and export |
+| `GUI/editor.py` | Source editor, line numbers, highlighting, error navigation |
+| `GUI/widgets.py` / `GUI/theme.py` | Reusable GUI widgets and appearance |
 
 ---
 

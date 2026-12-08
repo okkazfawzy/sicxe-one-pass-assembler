@@ -2,10 +2,9 @@
 
 Examples::
 
-    python -m ui                     # workbench with the sample loaded
-    python -m ui input/TESTFW.txt    # workbench with a file loaded
-    python -m ui --step              # step-by-step trace viewer
-    python -m ui input/TESTFW.txt --step
+    python -m GUI                     # step-by-step studio with the sample
+    python -m GUI input/TESTFW.txt    # studio with a file loaded
+    python -m GUI --workbench         # the classic assemble-and-inspect workbench
 """
 
 from __future__ import annotations
@@ -16,9 +15,10 @@ from pathlib import Path
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python -m ui")
+    parser = argparse.ArgumentParser(prog="python -m GUI")
     parser.add_argument("source", nargs="?", help="SIC/XE source file")
-    parser.add_argument("--step", action="store_true", help="open the step-by-step viewer")
+    parser.add_argument("--step", action="store_true", help="open the step-by-step studio (default)")
+    parser.add_argument("--workbench", action="store_true", help="open the classic workbench instead")
     args = parser.parse_args(argv)
 
     try:
@@ -29,10 +29,10 @@ def main(argv: list[str] | None = None) -> int:
         pass
 
     source = Path(args.source) if args.source else None
-    if args.step:
-        from .stepper import launch_stepper
+    if not args.workbench:
+        from .studio import launch_studio
 
-        launch_stepper(source)
+        launch_studio(source)
         return 0
 
     from .workbench import Workbench
