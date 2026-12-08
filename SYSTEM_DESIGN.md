@@ -47,6 +47,8 @@ flowchart TB
         Workbench[ui/workbench.py<br/>window, tabs, actions, async job handling]
         Widgets[ui/widgets.py<br/>tables, metrics, scrollable views]
         Theme[ui/theme.py<br/>palette, fonts, ttk styles]
+        Stepper[ui/stepper.py + step_model.py<br/>step-by-step R7 viewer]
+        Hover[ui/hover.py<br/>tooltips and row highlighting]
     end
 
     Service[app/service.py<br/>file I/O facade]
@@ -68,6 +70,10 @@ flowchart TB
     Workbench --> Editor
     Workbench --> Widgets
     Workbench --> Theme
+    Workbench --> Stepper
+    Workbench --> Hover
+    Stepper --> Widgets
+    Stepper --> Theme
     Service --> Syntax
     Syntax --> Engine
     Engine --> Layout
@@ -260,4 +266,7 @@ another emulator is outside this application's security boundary.
 | `ui/workbench.py` | GUI layout, live assembly lifecycle, output display/export |
 | `ui/editor.py` | Source editor, highlighting, error navigation |
 | `ui/widgets.py` / `ui/theme.py` | Reusable GUI widgets and appearance |
+| `ui/stepper.py` | Step-by-step R7 viewer window and playback controls |
+| `ui/step_model.py` | Tkinter-free trace explanations and record classification |
+| `ui/hover.py` | Tooltips, pointer cursors and tree-row highlighting |
 

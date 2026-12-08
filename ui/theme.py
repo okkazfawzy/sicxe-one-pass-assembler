@@ -94,6 +94,12 @@ class Theme:
         style.theme_use("clam")
 
         self.root.configure(background=p.bg)
+        try:
+            # Tk has no per-style cursor for ttk, so use the option database.
+            self.root.option_add("*TButton.cursor", "hand2")
+            self.root.option_add("*TCheckbutton.cursor", "hand2")
+        except tk.TclError:
+            pass
 
         style.configure(
             ".",
@@ -113,6 +119,7 @@ class Theme:
         style.configure("Bg.TFrame", background=p.bg)
         style.configure("Card.TFrame", background=p.surface)
         style.configure("Raised.TFrame", background=p.raised)
+        style.configure("RaisedHover.TFrame", background=p.raised_hover)
         style.configure("Line.TFrame", background=p.border)
         style.configure("TLabel", background=p.surface, foreground=p.text)
         style.configure("Muted.TLabel", background=p.surface, foreground=p.muted)
@@ -282,4 +289,12 @@ class Theme:
             lightcolor=p.accent,
             darkcolor=p.accent,
             thickness=3,
+        )
+        style.configure(
+            "Accent.Horizontal.TScale",
+            background=p.surface,
+            troughcolor=p.raised,
+            bordercolor=p.border,
+            lightcolor=p.accent,
+            darkcolor=p.accent,
         )

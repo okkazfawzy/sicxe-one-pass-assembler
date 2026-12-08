@@ -18,6 +18,8 @@ Start the desktop workbench::
 
     python main.py --gui
     python main.py input/TESTFW.txt --gui
+    python main.py --step
+    python main.py input/TESTFW.txt --step
 """
 
 from __future__ import annotations
@@ -75,6 +77,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--gui",
         action="store_true",
         help="open the desktop workbench instead of assembling from the console",
+    )
+    parser.add_argument(
+        "--step",
+        action="store_true",
+        help="open the step-by-step trace viewer instead of assembling from the console",
     )
     return parser
 
@@ -134,11 +141,18 @@ def _enable_dpi_awareness() -> None:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
 
+    source = Path(args.source)
+    if args.step:
+        _enable_dpi_awareness()
+        from ui.stepper import launch_stepper
+
+        launch_stepper(source if source.is_file() else None)
+        return 0
+
     if args.gui:
         _enable_dpi_awareness()
         from ui.workbench import Workbench
 
-        source = Path(args.source)
         app = Workbench(initial_source=source if source.is_file() else None)
         app.mainloop()
         return 0

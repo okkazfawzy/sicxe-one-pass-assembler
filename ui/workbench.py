@@ -25,6 +25,7 @@ from app.service import (
 )
 
 from .editor import CodeEditor
+from .hover import attach, hand_cursor
 from .theme import Palette, Theme
 from .widgets import DataTable, MetricCard, ScrollText
 
@@ -66,6 +67,7 @@ class Workbench(tk.Tk):
         self._find_job: str | None = None
         self._toast_widget: tk.Widget | None = None
         self._toast_job: str | None = None
+        self._stepper = None
 
         self.title("SIC/XE Studio")
         self.geometry("1360x880")
@@ -131,16 +133,26 @@ class Workbench(tk.Tk):
         actions.pack(side="right")
         self.header_actions = actions
 
-        ttk.Button(actions, text="Open", style="Ghost.TButton", command=self.open_file).pack(
-            side="left", padx=(0, 4)
+        open_button = ttk.Button(
+            actions, text="Open", style="Ghost.TButton", command=self.open_file
         )
-        ttk.Button(actions, text="Save", style="Ghost.TButton", command=self.save_file).pack(
-            side="left", padx=4
+        open_button.pack(side="left", padx=(0, 4))
+        hand_cursor(open_button)
+        attach(open_button, "Open a SIC/XE source file  ·  Ctrl+O")
+
+        save_button = ttk.Button(
+            actions, text="Save", style="Ghost.TButton", command=self.save_file
         )
+        save_button.pack(side="left", padx=4)
+        hand_cursor(save_button)
+        attach(save_button, "Save the editor contents  ·  Ctrl+S")
+
         self.sample_button = ttk.Button(
             actions, text="Sample", style="Ghost.TButton", command=self.load_demo
         )
         self.sample_button.pack(side="left", padx=4)
+        hand_cursor(self.sample_button)
+        attach(self.sample_button, "Reload the official TESTFW demonstration program")
         self.header_separator = ttk.Frame(actions, style="Line.TFrame", width=1, height=22)
         self.header_separator.pack(side="left", padx=9)
 
@@ -153,6 +165,8 @@ class Workbench(tk.Tk):
             takefocus=0,
         )
         live.pack(side="left", padx=(0, 10))
+        hand_cursor(live)
+        attach(live, "Assemble automatically while you type")
 
         self.assemble_button = ttk.Button(
             actions,
@@ -161,13 +175,32 @@ class Workbench(tk.Tk):
             command=self.assemble_now,
         )
         self.assemble_button.pack(side="left", padx=4)
+        hand_cursor(self.assemble_button)
+        attach(self.assemble_button, "Run one pass over the source now  ·  F5")
 
-        ttk.Button(
+        self.step_button = ttk.Button(
+            actions,
+            text="Step by step   F6",
+            style="Ghost.TButton",
+            command=self.open_stepper,
+        )
+        self.step_button.pack(side="left", padx=4)
+        hand_cursor(self.step_button)
+        attach(self.step_button, "Walk through the R7 trace line by line  ·  F6")
+
+        export_button = ttk.Button(
             actions, text="Export", style="Ghost.TButton", command=self.export_outputs
-        ).pack(side="left", padx=(4, 4))
-        ttk.Button(
+        )
+        export_button.pack(side="left", padx=(4, 4))
+        hand_cursor(export_button)
+        attach(export_button, "Write the object, trace and rearranged files  ·  Ctrl+E")
+
+        about_button = ttk.Button(
             actions, text="?", style="Icon.TButton", command=self.show_about
-        ).pack(side="left", padx=(2, 0))
+        )
+        about_button.pack(side="left", padx=(2, 0))
+        hand_cursor(about_button)
+        attach(about_button, "How the one-pass rules R1–R8 are implemented")
 
     def _build_status(self) -> None:
         bar = tk.Frame(self, background=Palette.surface, height=30)
@@ -395,6 +428,7 @@ class Workbench(tk.Tk):
         self.bind("<Control-f>", lambda _e: self._show_find())
         self.bind("<Control-slash>", lambda _e: self.editor.toggle_comment())
         self.bind("<F5>", lambda _e: self.assemble_now())
+        self.bind("<F6>", lambda _e: self.open_stepper())
         self.bind("<Control-Return>", lambda _e: self.assemble_now())
         self.bind("<Escape>", lambda _e: self._hide_find())
 
@@ -506,6 +540,7 @@ class Workbench(tk.Tk):
         )
 
         self._update_tab_counts(report)
+        self._sync_stepper(report)
         if problems == 0:
             self._set_status(f"Clean assembly · {elapsed * 1000:.0f} ms", "ok")
         else:
@@ -705,6 +740,67 @@ class Workbench(tk.Tk):
         self._update_title()
         self._set_status(f"Saved {path.name}", "ok")
         self._toast(f"Saved {path.name}")
+
+    def open_stepper(self) -> None:
+        """Open the step-by-step trace viewer for the latest assembly."""
+        text = self.editor.get_text()
+        report = self.report
+        if report is None or text != self._assembled_text:
+            # Assemble synchronously so the stepper always matches the editor.
+            report = self.service.assemble_text(text, self.source_hint or "PROG")
+            self._apply_report(report, 0.0, text)
+        if not report.snapshots:
+            messagebox.showinfo(
+                "Step by step",
+                "There is nothing to step through yet - write or open a program first.",
+                parent=self,
+            )
+            return
+        from .stepper import StepperWindow
+
+        source_name = self.current_path.name if self.current_path else "TESTFW.txt"
+        window = getattr(self, "_stepper", None)
+        if window is not None and window.winfo_exists():
+            window.view.follow_var.set(True)
+            window.set_report(report, preserve=True, source_name=source_name)
+            window.view.go(self._step_for_line(report))
+            window.deiconify()
+            window.lift()
+            window.focus_force()
+            return
+        self._stepper = StepperWindow(
+            self, report, fonts=self.fonts, source_name=source_name
+        )
+        self._stepper.view.go(self._step_for_line(report))
+
+    def _step_for_line(self, report) -> int:
+        """Pick the trace step closest to the editor's cursor line."""
+        try:
+            line = int(self.editor.text.index("insert").split(".")[0])
+        except (tk.TclError, ValueError):
+            return 0
+        if not report.snapshots:
+            return 0
+        return min(
+            range(len(report.snapshots)),
+            key=lambda index: abs(report.snapshots[index].line_number - line),
+        )
+
+    def _sync_stepper(self, report) -> None:
+        """Keep an already-open stepper window in step with the live editor."""
+        window = getattr(self, "_stepper", None)
+        if window is None:
+            return
+        try:
+            if (
+                window.winfo_exists()
+                and window.view.report is not None
+                and window.view.follow_var.get()
+            ):
+                source_name = self.current_path.name if self.current_path else "TESTFW.txt"
+                window.set_report(report, preserve=True, source_name=source_name)
+        except tk.TclError:
+            self._stepper = None
 
     def export_outputs(self) -> None:
         text = self.editor.get_text()

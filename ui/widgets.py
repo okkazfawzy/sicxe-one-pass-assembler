@@ -6,6 +6,7 @@ import tkinter as tk
 from tkinter import ttk
 from typing import Callable, Iterable, Sequence
 
+from .hover import enable_row_hover, hand_cursor
 from .theme import Palette
 
 
@@ -152,8 +153,10 @@ class DataTable(ttk.Frame):
         )
         self.empty.place(relx=0.5, rely=0.5, anchor="center")
 
+        enable_row_hover(self.tree)
         if on_activate is not None:
             self.tree.bind("<Double-1>", self._activated)
+            hand_cursor(self.tree)
 
     # ------------------------------------------------------------------ API
     def set_rows(self, rows: Iterable[tuple[Sequence[str], Sequence[str]]]) -> None:
@@ -210,6 +213,21 @@ class MetricCard(ttk.Frame):
         )
         self._caption.pack(anchor="w")
         self._value.pack(anchor="w", pady=(1, 0))
+
+        for widget in (self, self._caption, self._value):
+            widget.bind("<Enter>", self._hover_in, add="+")
+            widget.bind("<Leave>", self._hover_out, add="+")
+
+    # -------------------------------------------------------------- hover
+    def _hover_in(self, _event: tk.Event | None = None) -> None:
+        self.configure(style="RaisedHover.TFrame")
+        self._caption.configure(background=Palette.raised_hover, foreground=Palette.text_soft)
+        self._value.configure(background=Palette.raised_hover)
+
+    def _hover_out(self, _event: tk.Event | None = None) -> None:
+        self.configure(style="Raised.TFrame")
+        self._caption.configure(background=Palette.raised, foreground=Palette.muted)
+        self._value.configure(background=Palette.raised)
 
     def set_value(self, value: str, color: str | None = None) -> None:
         self._value.configure(text=value)

@@ -197,15 +197,33 @@ output/                  generated deliverables
 
 - an editable source editor with line numbers and error-line highlighting;
 - **Assemble** (`F5` or `Ctrl+Enter`) runs the whole pipeline in memory;
+- **Step by step** (`F6`) opens the R7 trace as a viewer: play, pause, scrub,
+  step with the arrow keys, and watch SYMTAB, LITTAB and the H/T records change
+  line by line; the viewer has its own **Open…** (`Ctrl+O`) and **Sample**
+  buttons, so it also runs on its own with `python main.py --step`;
 - tabs for **Object**, **Rearranged**, **Trace**, **Symbols**, **Literals** and
   **Problems**;
 - double-click a problem to jump to its source line;
 - **Open**, **Save**, **Sample** and **Export** commands;
+- hover feedback throughout: tooltips explain the toolbar, table rows highlight
+  under the pointer, and the summary cards lift on hover;
 - summary cards for program, start, length, entry point, record count and
   problem count, plus a status bar with the latest result.
 
 Keyboard shortcuts: `Ctrl+O` open, `Ctrl+S` save source, `Ctrl+Shift+S` save
-source as, `Ctrl+E` export outputs, `Ctrl+F` find, `F5` assemble.
+source as, `Ctrl+E` export outputs, `Ctrl+F` find, `F5` assemble, `F6` step
+through the trace. Inside the stepper: `←`/`→` step, `Home`/`End` jump,
+`Space` play or pause, `Ctrl+O` open a file, `Esc` close.
+
+The same windows can also be started with `python -m ui` and `python -m ui
+--step`.
+
+An open stepper follows the editor: when live assembly produces a new report,
+the viewer refreshes and keeps the current step instead of jumping back to
+START. Clear **Follow live** to freeze it, and press `F6` to reopen the viewer
+at the line where the editor cursor is. Opening a file from inside the viewer
+freezes the sync too, so the viewer keeps showing that file; `F6` in the
+workbench points it back at the editor.
 
 ---
 
@@ -213,7 +231,7 @@ source as, `Ctrl+E` export outputs, `Ctrl+F` find, `F5` assemble.
 
 ```text
 python main.py [source] [-o OUTPUT_DIR] [-n BASE_NAME]
-               [--print-object] [--print-trace] [--gui]
+               [--print-object] [--print-trace] [--gui] [--step]
 ```
 
 | Option | Meaning |
@@ -224,6 +242,7 @@ python main.py [source] [-o OUTPUT_DIR] [-n BASE_NAME]
 | `--print-object` | also print the object program |
 | `--print-trace` | also print the trace |
 | `--gui` | open the GUI instead |
+| `--step` | open the step-by-step trace viewer instead |
 
 Exit codes: `0` clean assembly, `1` source errors, `2` missing input file.
 
@@ -235,7 +254,7 @@ Exit codes: `0` clean assembly, `1` source errors, `2` missing input file.
 python -m unittest discover -v
 ```
 
-The suite has **196 tests**. It covers numeric data, syntax,
+The suite has **205 tests**. It covers numeric data, syntax,
 operands, layout and R1 safety, formats 1–6, H/T/E record cutting and masks,
 tables and pending references, end-to-end assembly of the official `TESTFW`
 program, and the application service. Run the command above to get the current

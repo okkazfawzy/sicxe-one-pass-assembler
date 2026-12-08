@@ -4,7 +4,7 @@
 **Specification:** `docs/Project_ONE_PASS.pdf`
 **Language:** Python 3 (standard library only)
 **Interface:** command line + optional Tkinter GUI
-**Tests:** 196 unit and integration tests, all passing
+**Tests:** 205 unit and integration tests, all passing
 **Delivery:** 6 December 2026 (before the 8 December bonus deadline)
 
 ---
@@ -295,7 +295,7 @@ python -m unittest discover -s tests -v
 Result:
 
 ```text
-Ran 196 tests
+Ran 205 tests
 OK
 ```
 
@@ -322,6 +322,8 @@ Additional manual checks:
 
 - the GUI was started, loaded the sample, assembled it, and populated all six
   tabs; layout and resizing were smoke-tested;
+- the step-by-step viewer was opened from `F6`, scrubbed to a forward-reference
+  line, played to the end, and refreshed from a live assembly;
 - the CLI was run on clean and erroneous programs, returning `0` and `1`
   respectively, and `2` for a missing file;
 - every generated T record was inspected for start, length, mask and data.
@@ -334,10 +336,21 @@ Additional manual checks:
 
 - source editor with line numbers, undo, and error-line highlighting;
 - `F5` / `Ctrl+Enter` assembles the editor contents in memory;
+- `F6` opens a **Step by step** window that replays the R7 trace: the user can
+  play, pause, scrub, use the arrow keys, and watch LOCCTR, SYMTAB, LITTAB and
+  the H/T records evolve line by line;
+- the step viewer also runs standalone (`python main.py --step`) and has its own
+  **Open…** (`Ctrl+O`) and **Sample** buttons, so it does not depend on the
+  workbench to load a file;
 - tabs: Object, Rearranged, Trace, Symbols, Literals, Problems;
 - symbol rows show undefined symbols in red and pending literals in amber;
 - double-clicking a problem jumps to that source line;
 - Open, Save, Sample and Export commands;
+- hover feedback: tooltips on the toolbar, pointer highlight on table rows, and
+  a lift effect on the summary cards;
+- an open stepper follows live assembly and preserves the current step; the
+  **Follow live** switch can freeze it, opening a file inside the viewer freezes
+  it too, and `F6` reopens at the editor cursor;
 - live assembly is debounced and runs in a worker thread, with stale results
   discarded by sequence number;
 - summary cards for program, start, length, entry point, record count and
@@ -381,7 +394,7 @@ python main.py input/TESTFW.txt          # assemble and write output/
 python main.py input/TESTFW.txt --print-object --print-trace
 python main.py TESTFW_rearranged.txt -n TESTFW   # lecturer's file names
 python main.py --gui                     # graphical workbench
-python -m unittest discover -s tests -v  # 196 tests
+python -m unittest discover -s tests -v  # 205 tests
 ```
 
 The three deliverables are written to `output/` and copies are kept in the
@@ -396,6 +409,6 @@ rearrangement, one-pass assembly, symbol and literal management, all six
 formats, forward-reference corrections, object records with half-byte
 relocation masks, a complete trace, and line-numbered error reporting. The
 official `TESTFW` program assembles with zero errors, the object output matches
-the lecturer's expected file exactly, the 196-test suite passes, and the
+the lecturer's expected file exactly, the 205-test suite passes, and the
 Tkinter workbench adds the optional bonus without coupling the GUI to the
 assembler core.
